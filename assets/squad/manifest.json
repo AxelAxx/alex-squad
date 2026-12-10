@@ -40,7 +40,7 @@
       }
     },
     "xr-reviewer": {
-      "accessory": "lupa holográfica en la mano, gafas subidas a la frente",
+      "accessory": "lupa holográfica (aro) en la mano, gafas subidas a la frente",
       "awake": "final/despierto/xr-reviewer.png",
       "sleep": "final/dormido/xr-reviewer-dormido.png",
       "animations": {
@@ -48,10 +48,10 @@
           "sheet": "final/anim-trabajo/xr-reviewer-trabajo-sheet.png",
           "gif": "final/anim-trabajo/xr-reviewer-trabajo.gif",
           "preview_x8": "final/anim-trabajo/xr-reviewer-trabajo-x8.gif",
-          "frames": 7,
+          "frames": 10,
           "frame_ms": 140,
           "loop": true,
-          "action": "inspecciona con la lupa"
+          "action": "escanea con la lupa, el ojo se ve ampliado y al terminar aparece un check"
         },
         "sleep": {
           "sheet": "final/anim-dormir/xr-reviewer-dormir-sheet.png",
@@ -140,5 +140,5 @@
       }
     }
   },
-  "rules": "Cuerpo y gafas idénticos píxel a píxel en todos los sprites despiertos con gafas puestas; las animaciones de trabajo nuevas solo mueven brazo, herramienta y efectos. Los dormidos comparten un mismo cuerpo sentado y las mismas gafas apagadas. El sprite estático es el fotograma 0 de su animación. Los GIF fusionan fotogramas consecutivos idénticos; las hojas (sheet) tienen todos los fotogramas."
+  "rules": "Todos los sprites despiertos comparten cuerpo y paleta; los cuatro con gafas puestas llevan las mismas gafas píxel a píxel y el revisor las lleva subidas. Las animaciones de trabajo solo mueven brazo, herramienta y efectos. Lo holográfico va en cian, sin contorno oscuro y con líneas de escaneo que parpadean. Los dormidos comparten un mismo cuerpo sentado y las mismas gafas apagadas. El sprite estático es el fotograma 0 de su animación. Los GIF fusionan fotogramas consecutivos idénticos; las hojas (sheet) tienen todos los fotogramas."
 }
