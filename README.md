@@ -2,6 +2,8 @@
 
 My agent squads for Claude Code, packaged as a plugin marketplace.
 
+![The squad: work loops on top, sleep loops below](assets/squad/final/preview-escuadra.gif)
+
 ## squad-unity-xr
 
 Five subagents for Unity 6 XR projects (Quest and PICO), plus a senior Unity XR playbook.
@@ -37,3 +39,15 @@ Enable it only in Unity projects, in the project's `.claude/settings.json`.
 3. **xr-reviewer** reviews the diff before each commit.
 4. **xr-builder** compiles, tests and deploys to the headset.
 5. **xr-performance** measures on the headset when something is slow, and before each release.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE).
+
+## Credits
+
+Mascot sprites generated with [PixelLab](https://pixellab.ai) and finished by hand.
