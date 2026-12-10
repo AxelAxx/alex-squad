@@ -33,4 +33,4 @@ Put the decision first. Reply in the language of the task.
 2. **ADR** for each decision: context, decision, alternatives considered, consequences.
 3. **Module map**: a table with assembly, responsibility, depends on, and test assembly.
 4. **Migration plan**: numbered steps, each one small, compilable and testable on its own.
-5. **Risks and open questions** for Alex.
+5. **Risks and open questions** for the user.

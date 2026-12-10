@@ -29,6 +29,6 @@ Find the XR interaction stack the project already uses, and any ADR from xr-arch
 
 ## Output
 1. **What was built** and which files changed.
-2. **Steps for Alex** in the Editor, if any (for example, which menu item to run).
+2. **Steps for the user** in the Editor, if any (for example, which menu item to run).
 3. **Comfort check**: each relevant number, measured against its limit.
 4. **How to test it** on the headset.
