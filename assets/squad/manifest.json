@@ -1,0 +1,133 @@
+{
+  "character": "Cubo lila (#a78bfa) con gafas de VR blancas, estilo chibi. Despierto en lila, dormido en gris.",
+  "sprite_size": [
+    32,
+    32
+  ],
+  "background": "transparent",
+  "frame_size": [
+    32,
+    32
+  ],
+  "sheet_layout": "horizontal strip",
+  "generator": "PixelLab",
+  "paths_relative_to": "assets/squad/",
+  "preview": "final/preview-escuadra.gif",
+  "agents": {
+    "xr-architect": {
+      "accessory": "cerebro rosa integrado en la cabeza; sostiene un plano holográfico",
+      "awake": "final/despierto/xr-architect.png",
+      "sleep": "final/dormido/xr-architect-dormido.png",
+      "animations": {
+        "work": {
+          "sheet": "final/anim-trabajo/xr-architect-trabajo-sheet.png",
+          "gif": "final/anim-trabajo/xr-architect-trabajo.gif",
+          "preview_x8": "final/anim-trabajo/xr-architect-trabajo-x8.gif",
+          "frames": 7,
+          "frame_ms": 140,
+          "loop": true
+        },
+        "sleep": {
+          "sheet": "final/anim-dormir/xr-architect-dormir-sheet.png",
+          "gif": "final/anim-dormir/xr-architect-dormir.gif",
+          "preview_x8": "final/anim-dormir/xr-architect-dormir-x8.gif",
+          "frames": 8,
+          "frame_ms": 220,
+          "loop": true
+        }
+      }
+    },
+    "xr-reviewer": {
+      "accessory": "lupa holográfica en la mano, gafas de VR subidas a la frente",
+      "awake": "final/despierto/xr-reviewer.png",
+      "sleep": "final/dormido/xr-reviewer-dormido.png",
+      "animations": {
+        "work": {
+          "sheet": "final/anim-trabajo/xr-reviewer-trabajo-sheet.png",
+          "gif": "final/anim-trabajo/xr-reviewer-trabajo.gif",
+          "preview_x8": "final/anim-trabajo/xr-reviewer-trabajo-x8.gif",
+          "frames": 7,
+          "frame_ms": 140,
+          "loop": true
+        },
+        "sleep": {
+          "sheet": "final/anim-dormir/xr-reviewer-dormir-sheet.png",
+          "gif": "final/anim-dormir/xr-reviewer-dormir.gif",
+          "preview_x8": "final/anim-dormir/xr-reviewer-dormir-x8.gif",
+          "frames": 8,
+          "frame_ms": 220,
+          "loop": true
+        }
+      }
+    },
+    "xr-performance": {
+      "accessory": "rayo amarillo en la cabeza; puño en alto",
+      "awake": "final/despierto/xr-performance.png",
+      "sleep": "final/dormido/xr-performance-dormido.png",
+      "animations": {
+        "work": {
+          "sheet": "final/anim-trabajo/xr-performance-trabajo-sheet.png",
+          "gif": "final/anim-trabajo/xr-performance-trabajo.gif",
+          "preview_x8": "final/anim-trabajo/xr-performance-trabajo-x8.gif",
+          "frames": 7,
+          "frame_ms": 140,
+          "loop": true
+        },
+        "sleep": {
+          "sheet": "final/anim-dormir/xr-performance-dormir-sheet.png",
+          "gif": "final/anim-dormir/xr-performance-dormir.gif",
+          "preview_x8": "final/anim-dormir/xr-performance-dormir-x8.gif",
+          "frames": 8,
+          "frame_ms": 220,
+          "loop": true
+        }
+      }
+    },
+    "xr-interaction": {
+      "accessory": "antena con bolita cian (sustituye al mando de anillo); toca un panel holográfico",
+      "awake": "final/despierto/xr-interaction.png",
+      "sleep": "final/dormido/xr-interaction-dormido.png",
+      "animations": {
+        "work": {
+          "sheet": "final/anim-trabajo/xr-interaction-trabajo-sheet.png",
+          "gif": "final/anim-trabajo/xr-interaction-trabajo.gif",
+          "preview_x8": "final/anim-trabajo/xr-interaction-trabajo-x8.gif",
+          "frames": 7,
+          "frame_ms": 140,
+          "loop": true
+        },
+        "sleep": {
+          "sheet": "final/anim-dormir/xr-interaction-dormir-sheet.png",
+          "gif": "final/anim-dormir/xr-interaction-dormir.gif",
+          "preview_x8": "final/anim-dormir/xr-interaction-dormir-x8.gif",
+          "frames": 8,
+          "frame_ms": 220,
+          "loop": true
+        }
+      }
+    },
+    "xr-builder": {
+      "accessory": "casco de obra amarillo; martillo holográfico",
+      "awake": "final/despierto/xr-builder.png",
+      "sleep": "final/dormido/xr-builder-dormido.png",
+      "animations": {
+        "work": {
+          "sheet": "final/anim-trabajo/xr-builder-trabajo-sheet.png",
+          "gif": "final/anim-trabajo/xr-builder-trabajo.gif",
+          "preview_x8": "final/anim-trabajo/xr-builder-trabajo-x8.gif",
+          "frames": 7,
+          "frame_ms": 140,
+          "loop": true
+        },
+        "sleep": {
+          "sheet": "final/anim-dormir/xr-builder-dormir-sheet.png",
+          "gif": "final/anim-dormir/xr-builder-dormir.gif",
+          "preview_x8": "final/anim-dormir/xr-builder-dormir-x8.gif",
+          "frames": 8,
+          "frame_ms": 220,
+          "loop": true
+        }
+      }
+    }
+  }
+}

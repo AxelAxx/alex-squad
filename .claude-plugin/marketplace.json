@@ -1,0 +1,12 @@
+{
+  "name": "alex-squad",
+  "description": "Alex's agent squads for Claude Code",
+  "owner": { "name": "Alex" },
+  "plugins": [
+    {
+      "name": "squad-unity-xr",
+      "source": "./plugins/squad-unity-xr",
+      "description": "Five Unity XR agents (architect, reviewer, performance, interaction, builder) and a senior Unity XR playbook"
+    }
+  ]
+}

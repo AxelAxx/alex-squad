@@ -1,0 +1,24 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Python caches from helper scripts
+__pycache__/
+*.pyc
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Sprite work-in-progress: keep only the final sprites and the manifest
+assets/squad/*
+!assets/squad/final/
+!assets/squad/manifest.json
