@@ -1,8 +1,20 @@
 # alex-squad
 
-My agent squads for Claude Code, packaged as a plugin marketplace.
+My agent squads for Claude Code, packaged as a plugin marketplace. Each squad ships as a pack.
 
 ![XR Squad starter pack: one card per agent](assets/cards/hero.png)
+
+## Packs
+
+| Pack | Plugin | For | Status |
+|---|---|---|---|
+| **XR Squad · Unity VR Agents** | `squad-unity-xr` | Unity 6 XR on Quest and PICO | New pack added |
+
+This first pack is for Unity. Packs for Unreal and other stacks are planned.
+
+### One-minute explainer
+
+[`video/index.html`](video/index.html) is an animated walk-through with music and sound, in Spanish and English: the agents come out of the pack and show what each one decides and delivers while setting up a simple online VR project with shared rooms that runs on several headsets. Open the file in a browser; it has a recording mode for capturing it as a video.
 
 ## squad-unity-xr
 
@@ -16,7 +28,7 @@ Five subagents for Unity 6 XR projects (Quest and PICO), plus a senior Unity XR 
 | xr-interaction | XR interactions and comfort | sonnet / medium | Yes |
 | xr-builder | Compile, test, build APK, deploy, logcat | sonnet / low | No (runs commands) |
 
-All five share one mascot: a lilac cube wearing a VR headset. Each agent is told apart by what it wears on its head. Sprites live in `assets/squad/`.
+All five share one mascot: a lilac cube wearing a VR headset. Each agent is told apart by its accessory: a brain, an antenna, a magnifier, a hard hat or a lightning bolt. Sprites live in `assets/squad/`.
 
 ![The squad: work loops on top, sleep loops below](assets/squad/final/preview-escuadra.gif)
 

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- One-minute animated explainer in `video/`: the agents come out of the pack and walk through a simple online VR project, with synthesised music and sound, Spanish and English captions and a recording mode.
+- README: a Packs section that lists XR Squad as the first pack.
+
 ## [0.1.1] - 2026-12-10
 
 ### Added

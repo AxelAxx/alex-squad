@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Squad explainer</title>
+<meta name="claude:search" content="A one-minute animated explainer of the XR Squad, five Unity XR subagents for Claude Code that come out of a trading-card pack. It shows what each agent decides and delivers while setting up a simple online VR project with shared rooms that runs on several headsets. Square stage with pixel-art mascots, play, scrub and scene controls, chiptune music and sound effects made in the page, Spanish and English captions, and a recording mode. Also known as the squad-unity-xr video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* One visual world (the card pack): night-navy stage, lilac mascots, cyan holograms.
+   Layout idea: a fixed 1080x1080 stage scaled to fit, every pixel a function of one clock. */
+:root {
+  color-scheme: dark;
+  --bg: #0d0b1c;
+  --stage: #141130;
+  --panel: #1d1942;
+  --line: #322c63;
+  --ink: #f3f0ff;
+  --muted: #aaa3cf;
+  --lilac: #a78bfa;
+  --holo: #3fd6e6;
+  --warn: #f97316;
+  --display: "Barlow Condensed", "Arial Narrow", "Bahnschrift", sans-serif;
+  --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--holo); outline-offset: 2px; }
+
+.fit { position: relative; flex: none; }
+.stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; overflow: hidden; transform-origin: 0 0; border-radius: 28px;
+  background:
+    linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px) 0 0 / 60px 60px,
+    radial-gradient(900px 700px at 50% 30%, #231c55 0%, var(--stage) 70%); }
+.scene, .abs, .sprite { position: absolute; }
+.scene { inset: 0; }
+.sprite { image-rendering: pixelated; background-repeat: no-repeat; }
+img.px { image-rendering: auto; display: block; width: 100%; height: auto; }
+
+.caption { left: 90px; width: 900px; text-align: center; font-family: var(--display); font-weight: 700; font-size: 58px; line-height: 1.08; text-wrap: balance; }
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: .14em; text-transform: uppercase; color: var(--holo); }
+.headline { font-family: var(--display); font-weight: 700; font-size: 70px; line-height: 1.02; text-wrap: balance; }
+.req { display: flex; align-items: center; gap: 26px; font-size: 40px; font-weight: 500; line-height: 1.15; }
+.req i { flex: none; width: 26px; height: 26px; background: var(--holo); box-shadow: 0 0 0 5px rgba(63,214,230,.2); }
+
+.hnum { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 40px; color: #120f26; }
+.hname { font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: .01em; text-transform: uppercase; }
+.hrole { font-size: 25px; color: var(--muted); font-weight: 500; }
+.beat .lab { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; }
+.beat .txt { font-size: 28px; font-weight: 500; line-height: 1.2; margin-top: 2px; }
+
+.panel { background: var(--panel); border: 2px solid var(--line); border-radius: 22px; }
+.tag { right: 18px; top: 12px; font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.box { border: 2px solid var(--line); border-radius: 14px; background: #262058; display: flex; flex-direction: column; justify-content: center; padding: 0 18px; font-size: 23px; font-weight: 600; line-height: 1.15; }
+.box small { font-size: 18px; font-weight: 500; color: var(--muted); }
+.arrow { font-size: 26px; color: var(--muted); text-align: center; }
+.note { font-size: 20px; color: var(--muted); font-weight: 500; }
+.chip { border: 2px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 20px; font-weight: 600; background: #262058; white-space: nowrap; }
+.mono { font-family: var(--mono); font-size: 18px; line-height: 1.75; white-space: pre; }
+.glow { border-radius: 14px; inset: -2px; border: 3px solid var(--holo); box-shadow: 0 0 22px rgba(63,214,230,.55); }
+.check { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--line); background: #262058; flex: none; position: relative; }
+.check b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 28px; color: #120f26; background: var(--holo); border-radius: 8px; }
+.row { display: flex; align-items: center; gap: 18px; font-size: 24px; font-weight: 500; line-height: 1.15; }
+.holo { border: 2px solid var(--holo); border-radius: 16px; background: linear-gradient(rgba(63,214,230,.16), rgba(63,214,230,.05)); box-shadow: 0 0 26px rgba(63,214,230,.25); }
+.hbtn { border: 2px solid var(--holo); border-radius: 12px; display: flex; align-items: center; padding: 0 18px; font-size: 24px; font-weight: 600; color: #d9fbff; overflow: hidden; }
+.hbtn u { position: absolute; inset: 0; background: var(--holo); opacity: 0; }
+
+.dock .slot { width: 180px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.dock .bar { height: 6px; border-radius: 3px; left: 30px; width: 120px; top: 104px; }
+
+.avatar { width: 96px; height: 96px; border-radius: 24px; display: grid; place-items: center; }
+.avatar::after { content: ""; width: 66px; height: 30px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 7px #fff, inset 0 0 0 30px #16182a; }
+.big { font-family: var(--display); font-weight: 700; font-size: 62px; line-height: 1.04; text-wrap: balance; }
+.title { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 132px; line-height: .9; letter-spacing: .01em; }
+.sub { font-family: var(--display); font-weight: 700; font-size: 58px; color: var(--holo); letter-spacing: .04em; }
+.small { font-size: 19px; color: var(--muted); }
+
+.poster { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(13,11,28,.35); border-radius: inherit; }
+.poster button { width: 150px; height: 150px; border-radius: 50%; border: 0; background: var(--lilac); color: #120f26; font-size: 60px; cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.5); padding-left: 12px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; }
+.controls button { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; font-weight: 600; min-height: 40px; }
+.controls button[aria-pressed="true"] { background: var(--lilac); color: #120f26; border-color: var(--lilac); }
+.controls input[type=range] { flex: 1 1 200px; min-width: 0; accent-color: var(--lilac); }
+.controls .time { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 5.5em; text-align: right; }
+.sceneName { color: var(--muted); font-size: 14px; width: 100%; }
+body.rec .controls, body.rec .sceneName, body.rec .poster { display: none; }
+body.rec { padding: 0; background: #000; }
+body.rec .stage { border-radius: 0; }
+
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(1200px, 100%); }
+.board .cell { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 10px; }
+body.sb { display: block; height: auto; overflow: auto; }
+</style>
+</head>
+<body>
+<div class="fit" id="fit"></div>
+<div class="sceneName" id="sceneName" aria-live="polite"></div>
+<div class="controls" id="controls">
+  <button id="play" type="button">▶ Reproducir</button>
+  <button id="prev" type="button" aria-label="Escena anterior">‹</button>
+  <button id="next" type="button" aria-label="Escena siguiente">›</button>
+  <input id="scrub" type="range" min="0" max="60" step="0.01" value="0" aria-label="Posición en el vídeo">
+  <span class="time" id="time">0:00 / 1:00</span>
+  <button id="lang-es" type="button" aria-pressed="true">ES</button>
+  <button id="lang-en" type="button" aria-pressed="false">EN</button>
+  <button id="snd" type="button" aria-pressed="true">Sonido</button>
+  <button id="rec" type="button">Modo grabación</button>
+</div>
+
+<script>
+"use strict";
+// ---- Script as data -------------------------------------------------------
+const TOTAL = 60;
+const REPO = "";            // e.g. "github.com/user/alex-squad"; empty = point to the post
+const AG = {
+  "xr-architect":   { n: "01", color: "#8b5cf6", work: [10, 160], sleep: [8, 220],
+    role: ["Módulos, DI, capa de plataforma y ADR", "Module boundaries, DI, platform layer, ADRs"],
+    beats: [["Antes de crear un sistema nuevo.", "Before a new system exists."],
+            ["Cada modelo de gafas va detrás de una interfaz. Un perfil elige cuál.", "Each headset sits behind an interface. A profile picks which one."],
+            ["ADR, mapa de módulos y plan de migración.", "ADRs, a module map and a migration plan."]] },
+  "xr-interaction": { n: "02", color: "#06b6d4", work: [10, 140], sleep: [8, 220],
+    role: ["Interacciones XR y confort", "XR interactions and comfort"],
+    beats: [["Al añadir agarre, botones o interfaz dentro del mundo.", "When adding grab, poke or world-space UI."],
+            ["Usa las piezas del stack elegido, no raycasts hechos a mano.", "Uses the chosen stack's building blocks, not hand-rolled raycasts."],
+            ["Interacciones que funcionan, con su chequeo de confort.", "Working interactions, with a comfort check."]] },
+  "xr-reviewer":    { n: "03", color: "#ef4444", work: [10, 140], sleep: [8, 220],
+    role: ["Revisión antes de cada commit", "Review before every commit"],
+    beats: [["Después de cada cambio y antes del commit.", "After each change and before the commit."],
+            ["Revisa el cambio, no el proyecto entero. Primero, lo que rompe cosas.", "Reviews the change, not the whole project. Breakage comes first."],
+            ["Veredicto y hallazgos, cada uno con archivo y línea.", "A verdict and findings, each with file and line."]] },
+  "xr-builder":     { n: "04", color: "#22c55e", work: [9, 140], sleep: [8, 220],
+    role: ["Compilar, probar, APK, desplegar y logcat", "Compile, test, build APK, deploy, logcat"],
+    beats: [["Para compilar, probar y llevarlo a las gafas.", "To compile, test and get it onto the headset."],
+            ["Se fía de los logs y de los resultados, no del código de salida.", "Trusts logs and result files, not exit codes."],
+            ["Tabla de estado y el primer error de cada tipo.", "A status table and the first error of each kind."]] },
+  "xr-performance": { n: "05", color: "#f97316", work: [8, 110], sleep: [8, 220],
+    role: ["Diagnóstico del tiempo de frame en las gafas", "Frame-time diagnosis on device"],
+    beats: [["Si caen los fps, o antes de publicar.", "When frame rate drops, or before a release."],
+            ["Mide en las gafas. El Editor no cuenta como prueba.", "Measures on the headset. The Editor is not evidence."],
+            ["El cuello de botella clasificado y los arreglos por orden.", "The bottleneck classified and the fixes ranked."]] },
+};
+const ORDER = ["xr-architect", "xr-interaction", "xr-reviewer", "xr-builder", "xr-performance"];
+const SCENES = [
+  { id: "intro",          t0: 0,    t1: 5,    name: ["El sobre", "The pack"] },
+  { id: "brief",          t0: 5,    t1: 10.5, name: ["El encargo", "The brief"] },
+  { id: "xr-architect",   t0: 10.5, t1: 19,   name: ["xr-architect", "xr-architect"] },
+  { id: "xr-interaction", t0: 19,   t1: 26.5, name: ["xr-interaction", "xr-interaction"] },
+  { id: "xr-reviewer",    t0: 26.5, t1: 34,   name: ["xr-reviewer", "xr-reviewer"] },
+  { id: "xr-builder",     t0: 34,   t1: 41,   name: ["xr-builder", "xr-builder"] },
+  { id: "xr-performance", t0: 41,   t1: 48.5, name: ["xr-performance", "xr-performance"] },
+  { id: "result",         t0: 48.5, t1: 55,   name: ["El resultado", "The result"] },
+  { id: "end",            t0: 55,   t1: 60,   name: ["Cierre", "End card"] },
+];
+const LABS = [["Cuándo", "When"], ["Decide", "Decides"], ["Entrega", "Delivers"]];
+const EXAMPLE = ["ejemplo", "example"];
+let LANG = "es";
+
+// ---- Tiny DOM helpers -----------------------------------------------------
+function h(tag, cls, css, kids) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (css) e.style.cssText = css;
+  if (kids != null) for (const k of [].concat(kids)) e.append(k instanceof Node ? k : document.createTextNode(k));
+  return e;
+}
+function tx(pair, tag, cls, css) {            // bilingual text node
+  const e = h(tag || "span", cls, css);
+  e.dataset.es = pair[0]; e.dataset.en = pair[1]; e.textContent = pair[LANG === "es" ? 0 : 1];
+  return e;
+}
+const at = (x, y, w, hh) => `left:${x}px;top:${y}px;` + (w != null ? `width:${w}px;` : "") + (hh != null ? `height:${hh}px;` : "");
+const tf = (x, y, r, s) => `translate(${x}px, ${y}px) rotate(${r || 0}deg) scale(${s == null ? 1 : s})`;
+
+// ---- Stage factory: everything on it is a function of one time value -------
+function buildStage() {
+  const anims = [];
+  const stage = h("div", "stage");
+
+  function track(el, prop, pts, ease) {
+    const p = pts.map(q => q.slice());
+    if (p[0][0] > 0) p.unshift([0, p[0][1]]);
+    if (p[p.length - 1][0] < TOTAL) p.push([TOTAL, p[p.length - 1][1]]);
+    const kf = p.map(([t, v]) => ({ [prop]: v, offset: Math.min(1, Math.max(0, t / TOTAL)), easing: ease || "cubic-bezier(.2,.7,.2,1)" }));
+    const a = el.animate(kf, { duration: TOTAL * 1000, fill: "both" });
+    a.pause(); anims.push(a);
+  }
+  const fade = (el, t, d) => track(el, "opacity", [[t, 0], [t + (d || .45), 1]], "linear");
+  function enter(el, t, dy, d) { fade(el, t, d); track(el, "transform", [[t, tf(0, dy == null ? 26 : dy)], [t + (d || .45), tf(0, 0)]]); }
+  function pop(el, t) { fade(el, t, .25); track(el, "transform", [[t, tf(0, 30, 0, .6)], [t + .28, tf(0, -10, 0, 1.06)], [t + .45, tf(0, 0, 0, 1)]]); }
+  function pulse(el, times) { const p = [[0, 0]]; for (const t of times) p.push([t, 0], [t + .12, .85], [t + .5, 0]); track(el, "opacity", p, "linear"); }
+  function sprite(agent, kind, scale, css) {
+    const [n, ms] = AG[agent][kind], s = 32 * scale;
+    const d = h("div", "sprite", `width:${s}px;height:${s}px;background-image:url(assets/${agent}-${kind}.png);background-size:${n * s}px ${s}px;` + (css || ""));
+    const a = d.animate([{ backgroundPosition: "0px 0px" }, { backgroundPosition: `-${n * s}px 0px` }], { duration: n * ms, iterations: Infinity, easing: `steps(${n})` });
+    a.pause(); anims.push(a);
+    return d;
+  }
+  function scene(sc) {
+    const e = h("div", "scene");
+    const a = sc.t0 === 0 ? [[0, 1]] : [[sc.t0 - .2, 0], [sc.t0 + .2, 1]];
+    const b = sc.t1 === TOTAL ? [] : [[sc.t1 - .2, 1], [sc.t1 + .2, 0]];
+    track(e, "opacity", a.concat(b), "linear");
+    stage.append(e);
+    return e;
+  }
+  const S = Object.fromEntries(SCENES.map(s => [s.id, s]));
+
+  // ---- 0 · The pack opens --------------------------------------------------
+  {
+    const sc = S.intro, e = scene(sc);
+    const cards = ORDER.map((id, i) => {
+      const c = h("div", "abs", at(445, 300, 190)), img = h("img", "px"); img.src = `assets/card-${id}.png`; img.alt = id; c.append(img);
+      const x = (i - 2) * 204, r = (i - 2) * 4, y = Math.abs(i - 2) * 14 - 160;
+      track(c, "opacity", [[2.1, 0], [2.3, 1]], "linear");
+      track(c, "transform", [[2.1, tf(0, 60, 0, .6)], [2.5 + i * .08, tf(0, -210, 0, .9)], [3.3 + i * .08, tf(x, y, r, 1)]]);
+      e.append(c); return c;
+    });
+    const pack = h("div", "abs", at(340, 150, 400));
+    const body = h("img", "px"); body.src = "assets/pack.png"; body.alt = "XR Squad starter pack";
+    const lid = h("img", "px", "position:absolute;left:0;top:0;clip-path:inset(0 0 91.5% 0)"); lid.src = "assets/pack.png"; lid.alt = "";
+    track(body, "clipPath", [[1.95, "inset(0% 0 0 0)"], [2.0, "inset(8.5% 0 0 0)"]], "linear");
+    track(lid, "transform", [[1.95, tf(0, 0, 0)], [2.7, tf(150, -230, 38)]]);
+    track(lid, "opacity", [[2.3, 1], [2.75, 0]], "linear");
+    pack.append(body, lid);
+    track(pack, "transform", [[1.15, tf(0, 0, 0)], [1.3, tf(0, 0, -4)], [1.45, tf(0, 0, 4)], [1.6, tf(0, 0, -3)], [1.75, tf(0, 0, 3)], [1.9, tf(0, 0, 0)], [2.9, tf(0, 0, 0)], [3.7, tf(0, 520, -6, .8)]]);
+    track(pack, "opacity", [[3.1, 1], [3.7, 0]], "linear");
+    e.append(pack);
+    ORDER.forEach((id, i) => {                      // the mascots come out of the pack
+      const m = h("div", "abs", at(540 + (i - 2) * 204 - 80, 500));
+      m.append(sprite(id, "work", 5));
+      pop(m, 3.7 + i * .14); e.append(m);
+    });
+    const c1 = tx(["Tu equipo sénior de Unity XR cabe en un sobre.", "Your senior Unity XR team fits in a pack."], "div", "abs caption", "top:770px");
+    track(c1, "opacity", [[2.3, 1], [2.7, 0]], "linear");
+    const c2 = tx(["Cinco agentes para Claude Code. Cada uno con su trabajo.", "Five agents for Claude Code. Each with its own job."], "div", "abs caption", "top:770px");
+    fade(c2, 3.4);
+    e.append(c1, c2);
+  }
+
+  // ---- 1 · The brief -------------------------------------------------------
+  {
+    const sc = S.brief, e = scene(sc), t = sc.t0;
+    const eb = tx(["El encargo", "The brief"], "div", "abs eyebrow", at(90, 70)); enter(eb, t + .2);
+    const hd = tx(["Una app de VR online, sencilla y bien montada.", "A simple online VR app, built properly."], "div", "abs headline", at(90, 116, 900)); enter(hd, t + .35);
+    e.append(eb, hd);
+    [["Salas con experiencias dentro.", "Rooms with experiences inside."],
+     ["Dos jugadores comparten cada sala.", "Two players share each room."],
+     ["Funciona en varios modelos de gafas.", "It runs on several headsets."],
+     ["Cambiar de gafas es cambiar un ajuste, no el código.", "Switching headset is a setting, not a code change."]
+    ].forEach((p, i) => { const r = h("div", "abs req", at(90, 318 + i * 104, 900), [h("i"), tx(p)]); enter(r, t + 1 + i * .8); e.append(r); });
+    const n = tx(["Los agentes duermen hasta que los llamas.", "The agents sleep until you call them."], "div", "abs note", at(90, 800, 900) + "text-align:center;font-size:26px"); enter(n, t + 4.3);
+    e.append(n);
+  }
+
+  // ---- 2..6 · One scene per agent ------------------------------------------
+  const VIS = {
+    "xr-architect"(p, t) {
+      [["App", "arranque y escenas", "bootstrap and scenes"], ["Features", "Salas · Red · Interacción", "Rooms · Network · Interaction"], ["Core", "interfaces y reglas en C# puro", "interfaces and rules in plain C#"]]
+        .forEach((b, i) => { const x = h("div", "abs box", at(30, 34 + i * 88, 410, 64), [b[0], tx([b[1], b[2]], "small")]); enter(x, t + .9 + i * .35); p.append(x);
+          if (i < 2) { const a = h("div", "abs arrow", at(30, 96 + i * 88, 410), "↓"); fade(a, t + 1.2 + i * .35); p.append(a); } });
+      const n = tx(["Las dependencias van en un solo sentido.", "Dependencies point one way."], "div", "abs note", at(30, 296, 410)); fade(n, t + 2.2); p.append(n);
+      const pl = tx(["Plataforma, detrás de interfaces", "Platform, behind interfaces"], "div", "abs note", at(490, 30, 440)); fade(pl, t + 2.6); p.append(pl);
+      const boxes = ["Quest", "PICO"].map((nm, i) => { const x = h("div", "abs box", at(490 + i * 225, 64, 205, 84), [nm, h("small", null, null, "IHandTracking · IPassthrough")]); const g = h("div", "abs glow"); x.append(g); enter(x, t + 2.8 + i * .25); p.append(x); return g; });
+      track(boxes[0], "opacity", [[t + 3.4, 0], [t + 3.7, 1], [t + 5.6, 1], [t + 5.9, 0]], "linear");
+      track(boxes[1], "opacity", [[t + 5.6, 0], [t + 5.9, 1]], "linear");
+      const lab = tx(["Perfil activo", "Active profile"], "div", "abs note", at(490, 158, 200)); fade(lab, t + 3.4); p.append(lab);
+      const sw = h("div", "abs", at(490, 188, 430, 54) + "border-radius:27px;border:2px solid var(--line);background:#120f26");
+      const th = h("div", "abs", at(4, 4, 209, 42) + "border-radius:21px;background:var(--lilac)");
+      track(th, "transform", [[t + 5.5, tf(0, 0)], [t + 5.9, tf(209, 0)]]);
+      sw.append(th, h("div", "abs", at(0, 9, 215) + "text-align:center;font-weight:600;font-size:23px", "Quest"), h("div", "abs", at(215, 9, 215) + "text-align:center;font-weight:600;font-size:23px", "PICO"));
+      fade(sw, t + 3.4); p.append(sw);
+      const adr = h("div", "abs", at(490, 262, 440) + "display:flex;flex-wrap:wrap;gap:8px"); p.append(adr);
+      [["ADR-001 Plataforma", "ADR-001 Platform"], ["ADR-002 Módulos", "ADR-002 Modules"], ["ADR-003 Red y salas", "ADR-003 Network and rooms"]]
+        .forEach((c, i) => { const x = tx(c, "div", "chip", "font-size:16px;padding:4px 11px"); enter(x, t + 5 + i * .25, 14); adr.append(x); });
+    },
+    "xr-interaction"(p, t) {
+      const hp = h("div", "abs holo", at(30, 34, 400, 272));
+      hp.append(tx(["Salas", "Rooms"], "div", "abs eyebrow", at(22, 14) + "font-size:24px"));
+      const us = [1, 2, 3].map(i => { const u = h("u"); const b = h("div", "abs hbtn", at(22, 58 + (i - 1) * 68, 356, 54), [tx(["Sala " + i, "Room " + i]), u]); hp.append(b); return u; });
+      us.forEach((u, i) => pulse(u, [t + 1.6 + i * .9, t + 5.2 + i * .5]));
+      enter(hp, t + .8); p.append(hp);
+      [["Los menús quedan a 0,5 m o más de los ojos.", "Menus sit 0.5 m or more from the eyes."],
+       ["Funciona con las manos y con los mandos.", "Works with hands and with controllers."],
+       ["La cámara no se mueve si el usuario no lo pide.", "The camera never moves without the user."]]
+        .forEach((c, i) => { const k = h("b", null, null, "✓"); const r = h("div", "abs row", at(476, 58 + i * 86, 450), [h("div", "check", null, k), tx(c)]); enter(r, t + 3.6 + i * .3); fade(k, t + 4.7 + i * .6, .2); p.append(r); });
+    },
+    "xr-reviewer"(p, t) {
+      const code = h("div", "abs", at(30, 40, 540, 262) + "border-radius:14px;background:#0f0c22;border:2px solid var(--line);overflow:hidden;padding:14px 16px;font-size:0");
+      const lines = ["  [SerializeField] private float _reach;", "- public float grabDistance;", "+ [FormerlySerializedAs(\"grabDistance\")]", "+ [SerializeField] private float _grabDistance;", "  private void Update() { Follow(_hand); }"];
+      lines.forEach(l => code.append(h("div", "mono", "font-size:17px;color:" + (l[0] === "-" ? "#fca5a5" : l[0] === "+" ? "#86efac" : "var(--muted)"), l)));
+      const scan = h("div", "abs", at(0, 0, 540, 4) + "background:var(--holo);box-shadow:0 0 18px 4px rgba(63,214,230,.6)");
+      track(scan, "transform", [[t + 1, tf(0, 10)], [t + 3.4, tf(0, 250)], [t + 3.5, tf(0, 10)], [t + 5.8, tf(0, 250)]], "linear");
+      track(scan, "opacity", [[t + .9, 0], [t + 1, 1], [t + 5.8, 1], [t + 6.1, 0]], "linear");
+      code.append(scan); enter(code, t + .8); p.append(code);
+      [["Roturas", "Breakage"], ["Límites entre módulos", "Module boundaries"], ["Coste por frame", "Per-frame cost"], ["Async", "Async"], ["Comportamiento XR", "XR behaviour"], ["Tests", "Tests"]]
+        .forEach((c, i) => { const g = h("div", "abs glow", "border-radius:999px;border-color:#ef4444;box-shadow:0 0 16px rgba(239,68,68,.5)");
+          const x = h("div", "abs chip", at(600, 40 + i * 45, 320) + "position:absolute", [(i + 1) + "  ", tx(c), g]);
+          enter(x, t + 1 + i * .12, 14); track(g, "opacity", [[t + 1.6 + i * .7, 0], [t + 1.8 + i * .7, 1], [t + 2.3 + i * .7, 1], [t + 2.5 + i * .7, 0]], "linear"); p.append(x); });
+    },
+    "xr-builder"(p, t) {
+      [["Compilar", "errores CS en el log", "Compile", "CS errors in the log"], ["Tests", "EditMode y PlayMode", "Tests", "EditMode and PlayMode"], ["APK", "Android · ARM64", "APK", "Android · ARM64"], ["Instalar", "Quest y PICO por adb", "Install", "Quest and PICO over adb"]]
+        .forEach((b, i) => { const bar = h("div", "abs", at(0, 0, 208, 8) + "background:#22c55e;transform-origin:0 50%");
+          const x = h("div", "abs box", at(30 + i * 226, 44, 208, 128) + "overflow:hidden", [tx([b[0], b[2]]), tx([b[1], b[3]], "small"), bar]);
+          enter(x, t + .8 + i * .2); track(bar, "transform", [[t + 1.4 + i * 1.05, "scaleX(0)"], [t + 2.3 + i * 1.05, "scaleX(1)"]], "linear"); p.append(x);
+          if (i < 3) { const a = h("div", "abs arrow", at(238 + i * 226, 90, 18), "›"); fade(a, t + 1 + i * .2); p.append(a); } });
+      const log = h("div", "abs", at(30, 204, 886, 96) + "border-radius:14px;background:#0f0c22;border:2px solid var(--line);padding:10px 16px");
+      log.append(h("div", "mono", "color:var(--muted)", "$ adb logcat -v time Unity:V AndroidRuntime:E '*:S'"), tx(["Informa del primer error de cada tipo, con archivo y línea.", "Reports the first error of each kind, with file and line."], "div", "note"));
+      enter(log, t + 5.2); p.append(log);
+    },
+    "xr-performance"(p, t) {
+      const W = 880, ms = v => Math.round(v / 16 * W);
+      const lab = tx(["Tiempo de un frame, medido en las gafas", "One frame's time, measured on the headset"], "div", "abs note", at(30, 26, 600)); fade(lab, t + .8); p.append(lab);
+      const bar = h("div", "abs", at(30, 62, W, 44) + "border-radius:10px;background:#0f0c22;border:2px solid var(--line);overflow:hidden");
+      const fill = h("div", "abs", at(0, 0, W, 44) + "transform-origin:0 50%;background:linear-gradient(90deg,#3fd6e6 0,#3fd6e6 " + ms(11.1) + "px,#f59e0b " + ms(13.9) + "px,#f97316 100%)");
+      track(fill, "transform", [[t + 1.2, "scaleX(0)"], [t + 3.2, "scaleX(.94)"]], "cubic-bezier(.3,0,.4,1)");
+      bar.append(fill); fade(bar, t + .8); p.append(bar);
+      [[11.1, "11,1 ms · 90 Hz", "11.1 ms · 90 Hz"], [13.9, "13,9 ms · 72 Hz", "13.9 ms · 72 Hz"]].forEach((m, i) => {
+        const l = h("div", "abs", at(30 + ms(m[0]), 54, 3, 60) + "background:#fff"); const x = tx([m[1], m[2]], "div", "abs note", at(30 + ms(m[0]) - 170, 118, 180) + "text-align:right;color:var(--ink);font-size:19px");
+        fade(l, t + 1 + i * .2); fade(x, t + 1 + i * .2); p.append(l, x); });
+      [["CPU", "CPU"], ["Hilo de render", "Render thread"], ["GPU", "GPU"], ["Memoria y GC", "Memory and GC"], ["Térmico", "Thermal"]]
+        .forEach((c, i) => { const g = h("div", "abs glow", "border-radius:999px;border-color:#f97316;box-shadow:0 0 16px rgba(249,115,22,.5)");
+          const x = h("div", "abs chip", at(30 + [0, 96, 290, 386, 580][i], 168) + "position:absolute", [tx(c), g]); enter(x, t + 3 + i * .1, 14);
+          track(g, "opacity", [[t + 3.6 + i * .32, 0], [t + 3.7 + i * .32, 1], [t + 3.95 + i * .32, 1], [t + 4.1 + i * .32, 0]], "linear"); p.append(x); });
+      [420, 290, 170].forEach((w, i) => { const b = h("div", "abs", at(64, 232 + i * 32, w, 22) + "border-radius:6px;background:var(--lilac);transform-origin:0 50%;opacity:" + (1 - i * .25));
+        const nmb = h("div", "abs note", at(34, 228 + i * 32, 24) + "color:var(--ink);font-weight:600", String(i + 1));
+        track(b, "transform", [[t + 5.4 + i * .25, "scaleX(0)"], [t + 5.9 + i * .25, "scaleX(1)"]]); fade(nmb, t + 5.4 + i * .25); p.append(nmb, b); });
+      const n = tx(["Arreglos ordenados por ganancia frente a esfuerzo.", "Fixes ranked by gain against effort."], "div", "abs note", at(520, 262, 400)); fade(n, t + 5.6); p.append(n);
+    },
+  };
+  ORDER.forEach(id => {
+    const sc = S[id], a = AG[id], e = scene(sc), t = sc.t0;
+    const hd = h("div", "abs", at(60, 44) + "display:flex;align-items:center;gap:22px", [
+      h("div", "hnum", "background:" + a.color, a.n),
+      h("div", null, null, [h("div", "hname", null, id), tx(a.role, "div", "hrole")])]);
+    enter(hd, t + .1, -20);
+    const m = h("div", "abs", at(50, 160)); m.append(sprite(id, "work", 10)); pop(m, t + .15);
+    e.append(hd, m);
+    const col = h("div", "abs", at(410, 158, 620) + "display:flex;flex-direction:column;gap:16px"); e.append(col);
+    a.beats.forEach((b, i) => {
+      const x = h("div", "beat", null, [tx(LABS[i], "div", "lab", "color:" + a.color), tx(b, "div", "txt")]);
+      enter(x, t + .5 + i * 1.9); col.append(x);
+    });
+    const p = h("div", "abs panel", at(60, 506, 960, 340) + "border-color:" + a.color + "66");
+    p.append(tx(EXAMPLE, "div", "abs tag"));
+    enter(p, t + .6); VIS[id](p, t); e.append(p);
+  });
+
+  // ---- 7 · The result ------------------------------------------------------
+  {
+    const sc = S.result, e = scene(sc), t = sc.t0;
+    const hd = tx(["Dos jugadores, una sala. Y más salas al lado.", "Two players, one room. More rooms next door."], "div", "abs headline", at(60, 50, 960) + "font-size:62px"); enter(hd, t + .2);
+    const room = h("div", "abs panel", at(60, 210, 580, 400) + "border-color:var(--lilac)");
+    room.append(tx(["Sala 1", "Room 1"], "div", "abs eyebrow", at(26, 18) + "color:var(--lilac)"));
+    [["Quest", "#a78bfa", 110], ["PICO", "#3fd6e6", 374]].forEach((pl, i) => {
+      const w = h("div", "abs", at(pl[2], 130, 96)); w.append(h("div", "avatar", "background:" + pl[1]), h("div", "chip", "margin-top:14px;text-align:center;padding:4px 0", pl[0]));
+      pop(w, t + 1 + i * .5); room.append(w); });
+    const link = h("div", "abs", at(216, 174, 150, 6) + "border-radius:3px;background:linear-gradient(90deg,#a78bfa,#3fd6e6);transform-origin:0 50%");
+    track(link, "transform", [[t + 1.9, "scaleX(0)"], [t + 2.5, "scaleX(1)"]]);
+    const ln = tx(["La misma escena, sincronizada", "The same scene, in sync"], "div", "abs note", at(0, 320, 580) + "text-align:center"); fade(ln, t + 2.4);
+    room.append(link, ln); enter(room, t + .5);
+    e.append(hd, room);
+    [2, 3].forEach((n, i) => {
+      const r = h("div", "abs panel", at(720, 210 + i * 210, 300, 190)); r.append(tx(["Sala " + n, "Room " + n], "div", "abs eyebrow", at(26, 18) + "color:var(--muted)"), tx(["otra experiencia", "another experience"], "div", "abs note", at(26, 64)));
+      const d = h("div", "abs", at(640, 300 + i * 210, 80, 6) + "background:var(--line)");
+      enter(r, t + 2.8 + i * .3); fade(d, t + 2.8 + i * .3); e.append(d, r); });
+    const b = tx(["Mismo proyecto. Cambias el perfil, no el código.", "Same project. You change the profile, not the code."], "div", "abs big", at(60, 650, 960) + "text-align:center"); enter(b, t + 3.8);
+    e.append(b);
+  }
+
+  // ---- 8 · End card --------------------------------------------------------
+  {
+    const sc = S.end, e = scene(sc), t = sc.t0;
+    const pk = h("div", "abs", at(70, 110, 360)), img = h("img", "px"); img.src = "assets/pack.png"; img.alt = ""; pk.append(img);
+    track(pk, "transform", [[t, tf(-40, 20, -10, .9)], [t + .6, tf(0, 0, -6, 1)]]); fade(pk, t, .4);
+    const ti = h("div", "abs title", at(470, 150, 580), "XR SQUAD"); enter(ti, t + .3);
+    const su = h("div", "abs sub", at(474, 280, 580), "UNITY VR AGENTS"); enter(su, t + .45);
+    const ds = tx(["Cinco subagentes sénior de Unity XR para Claude Code.", "Five senior Unity XR subagents for Claude Code."], "div", "abs", at(474, 366, 540) + "font-size:34px;font-weight:500;line-height:1.2"); enter(ds, t + .7);
+    const ch = h("div", "abs", at(474, 480, 560) + "display:flex;gap:12px", [h("div", "chip", null, "Open source"), h("div", "chip", null, "MIT")]); enter(ch, t + 1);
+    const rp = REPO ? h("div", "abs mono", at(474, 546, 560) + "font-size:24px;color:var(--holo)", REPO)
+                    : tx(["El enlace al repositorio está en el post.", "The repository link is in the post."], "div", "abs", at(474, 546, 560) + "font-size:26px;color:var(--holo);font-weight:600");
+    enter(rp, t + 1.3);
+    e.append(pk, ti, su, ds, ch, rp);
+    ORDER.forEach((id, i) => { const m = h("div", "abs", at(100 + i * 184, 700)); m.append(sprite(id, "work", 5)); pop(m, t + 1.5 + i * .12); e.append(m); });
+    e.append(tx(["No oficial. Sin afiliación con Unity Technologies, Meta ni Anthropic. Los paneles de cada agente son ejemplos ilustrativos.", "Unofficial. Not affiliated with Unity Technologies, Meta or Anthropic. Each agent's panel is an illustrative example."], "div", "abs small", at(90, 1000, 900) + "text-align:center"));
+  }
+
+  // ---- The dock: asleep until called --------------------------------------
+  {
+    const d = h("div", "abs dock", at(0, 876, 1080, 190));
+    track(d, "opacity", [[5.1, 0], [5.6, 1], [54.7, 1], [55, 0]], "linear");
+    const R = S.result;
+    ORDER.forEach((id, i) => {
+      const sc = S[id], slot = h("div", "abs slot", at(90 + i * 180, 0));
+      const zz = sprite(id, "sleep", 3, "left:42px;top:0"), up = sprite(id, "work", 3, "left:42px;top:0");
+      const bar = h("div", "abs bar", "background:" + AG[id].color);
+      const on = [[sc.t0 - .1, 0], [sc.t0 + .2, 1], [sc.t1 - .2, 1], [sc.t1 + .1, 0], [R.t0 + .6 + i * .15, 0], [R.t0 + .9 + i * .15, 1]];
+      track(up, "opacity", on, "linear"); track(bar, "opacity", on, "linear");
+      track(zz, "opacity", on.map(([tt, v]) => [tt, 1 - v]), "linear");
+      slot.append(zz, up, bar, h("div", null, "padding-top:118px", id.replace("xr-", "")));
+      d.append(slot);
+    });
+    stage.append(d);
+  }
+
+  return { el: stage, seek(t) { const ms = Math.max(0, Math.min(TOTAL, t)) * 1000; for (const a of anims) a.currentTime = ms; } };
+}
+
+function setLang(l) {
+  LANG = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-es]").forEach(e => { e.textContent = e.dataset[l]; });
+}
+const keyTime = s => s.t1 - .35;
+
+// ---- Sound: music and effects, synthesised and scheduled from the same clock
+const midi = m => 440 * Math.pow(2, (m - 69) / 12);
+function soundEvents() {                       // [time, kind, pitch]
+  const ev = [], S = Object.fromEntries(SCENES.map(s => [s.id, s]));
+  const add = (t, k, f) => ev.push([t, k, f]);
+  [1.15, 1.3, 1.45, 1.6, 1.75].forEach(t => add(t, "rattle"));
+  add(1.95, "rip");
+  ORDER.forEach((_, i) => { add(2.3 + i * .08, "flick"); add(3.3 + i * .08, "tick"); add(3.7 + i * .14, "pop", midi([72, 76, 79, 84, 88][i])); });
+  SCENES.slice(1).forEach(s => add(s.t0 - .15, "whoosh"));
+  [1, 1.8, 2.6, 3.4].forEach(d => add(S.brief.t0 + d, "tick"));
+  ORDER.forEach((id, i) => { const t = S[id].t0; add(t + .15, "pop", midi(67 + i * 2)); [.5, 2.4, 4.3].forEach(d => add(t + d, "tick")); });
+  let t = S["xr-architect"].t0; [5, 5.25, 5.5].forEach(d => add(t + d, "tick")); add(t + 5.55, "blip", 520); add(t + 3.5, "blip", 392);
+  t = S["xr-interaction"].t0; [1.6, 2.5, 3.4, 5.2, 5.7, 6.2].forEach((d, i) => add(t + d, "blip", [523, 659, 784][i % 3])); [4.7, 5.3, 5.9].forEach((d, i) => add(t + d, "ding", [880, 988, 1175][i]));
+  t = S["xr-reviewer"].t0; add(t + 1, "scan"); add(t + 3.5, "scan"); for (let i = 0; i < 6; i++) add(t + 1.8 + i * .7, "tick"); add(t + 6.1, "ding", 1047);
+  t = S["xr-builder"].t0; for (let i = 0; i < 4; i++) { add(t + 2.3 + i * 1.05, "thunk"); add(t + 2.34 + i * 1.05, "ding", [659, 784, 880, 1047][i]); } add(t + 5.2, "tick");
+  t = S["xr-performance"].t0; add(t + 1.2, "rise"); for (let i = 0; i < 5; i++) add(t + 3.7 + i * .32, "tick"); for (let i = 0; i < 3; i++) add(t + 5.9 + i * .25, "blip", [784, 659, 523][i]);
+  t = S.result.t0; add(t + 1, "pop", 523); add(t + 1.5, "pop", 659); add(t + 2.5, "ding", 784); add(t + 2.62, "ding", 1175); add(t + 2.8, "tick"); add(t + 3.1, "tick");
+  ORDER.forEach((_, i) => add(t + .9 + i * .15, "blip", midi(72 + i * 2)));
+  t = S.end.t0; ORDER.forEach((_, i) => add(t + 1.5 + i * .12, "pop", midi([72, 76, 79, 84, 88][i])));
+  return ev;
+}
+const Snd = (() => {
+  let ctx, master, nbuf, run = null, base = 0;
+  function unlock() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      try { ctx = new AC(); } catch (e) { return false; }
+      master = ctx.createGain(); master.gain.value = 1.5;
+      const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+      nbuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return true;
+  }
+  function shape(g, t, peak, a, d) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); }
+  function tone(t, o) {
+    const a = o.a || .005, osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = o.type || "square"; osc.frequency.setValueAtTime(o.f, t); if (o.f2) osc.frequency.exponentialRampToValueAtTime(o.f2, t + a + o.d);
+    shape(g, t, o.g, a, o.d); osc.connect(g); g.connect(o.out || run.g); osc.start(t); osc.stop(t + a + o.d + .03); run.nodes.push(osc);
+  }
+  function noise(t, o) {
+    const a = o.a || .005, src = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = nbuf; src.loop = true; fl.type = o.type || "bandpass"; fl.Q.value = o.q || 1;
+    fl.frequency.setValueAtTime(o.f, t); if (o.f2) fl.frequency.exponentialRampToValueAtTime(o.f2, t + a + o.d);
+    shape(g, t, o.g, a, o.d); src.connect(fl); fl.connect(g); g.connect(run.g); src.start(t); src.stop(t + a + o.d + .03); run.nodes.push(src);
+  }
+  const FX = {
+    tick: t => tone(t, { f: 1500, d: .03, g: .045 }),
+    blip: (t, f) => tone(t, { type: "sine", f: f, f2: f * 1.5, d: .09, g: .13 }),
+    pop: (t, f) => tone(t, { type: "triangle", f: f * .6, f2: f, d: .12, g: .17 }),
+    ding: (t, f) => { tone(t, { type: "sine", f: f, d: .4, g: .11 }); tone(t, { type: "sine", f: f * 2, d: .25, g: .04 }); },
+    thunk: t => tone(t, { type: "sine", f: 170, f2: 55, d: .13, g: .28 }),
+    rise: t => tone(t, { type: "triangle", f: 220, f2: 990, d: 2, g: .06, a: .05 }),
+    scan: t => tone(t, { type: "sine", f: 1200, f2: 500, d: 2.3, g: .025, a: .05 }),
+    rattle: t => noise(t, { f: 900, d: .05, g: .1, q: 2 }),
+    flick: t => noise(t, { type: "highpass", f: 3000, d: .07, g: .08 }),
+    whoosh: t => noise(t, { f: 400, f2: 2600, d: .32, g: .09, a: .05, q: .8 }),
+    rip: t => noise(t, { type: "highpass", f: 1200, f2: 6500, d: .42, g: .24, a: .01 }),
+  };
+  const CH = [[60, 64, 67], [59, 62, 67], [57, 60, 64], [57, 60, 65]], BASS = [36, 43, 45, 41], LEAD = [[76, 79], [74, 79], [72, 76], [77, 81]];
+  function music(from, at) {
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200; lp.connect(run.g);
+    for (let e = 0; e < 220; e++) {                         // eighth notes at 120 bpm, until the end card
+      const tt = e * .25; if (tt < from - .01) continue;
+      const bar = Math.floor(tt / 2) % 4, st = e % 8, mid = tt >= 5, full = tt >= 10.5, t = at(tt);
+      tone(t, { f: midi(CH[bar][[0, 1, 2, 1, 0, 1, 2, 1][st]] + 12), d: .16, g: full ? .05 : .036, out: lp });
+      if (mid && st % 2 === 0) tone(t, { type: "triangle", f: midi(BASS[bar]), d: .24, g: .17 });
+      if (full && st % 4 === 0) tone(t, { type: "sine", f: 150, f2: 45, d: .16, g: .32 });
+      if (full && st % 4 === 2) noise(t, { f: 1800, d: .09, g: .06 });
+      if (full && st % 2 === 1) noise(t, { type: "highpass", f: 7000, d: .03, g: .03 });
+      if (tt >= 48.5 && st % 4 === 0) tone(t, { type: "triangle", f: midi(LEAD[bar][st / 4]), d: .42, g: .1 });
+    }
+    if (from <= 55) {                                       // end card: land on the home chord and let it ring
+      [48, 60, 64, 67, 72].forEach(m => tone(at(55), { type: "triangle", f: midi(m), d: 4.2, g: .07, a: .02 }));
+      [72, 76, 79, 84, 88].forEach((m, i) => tone(at(55.3 + i * .09), { f: midi(m), d: .3, g: .04, out: lp }));
+    }
+  }
+  function stop() {
+    if (!run) return;
+    for (const n of run.nodes) { try { n.stop(); } catch (e) {} }
+    run.g.disconnect(); run = null;
+  }
+  function start(from) {
+    stop(); if (!unlock()) return;
+    run = { g: ctx.createGain(), nodes: [] }; run.g.connect(master);
+    base = ctx.currentTime + .08 - from;
+    const at = tt => base + tt;
+    music(from, at);
+    for (const [tt, k, f] of soundEvents()) if (tt >= from - .01) FX[k](at(tt), f);
+  }
+  return { unlock, start, stop, time: () => (run && ctx.state === "running") ? Math.max(0, ctx.currentTime - base) : null };
+})();
+
+// ---- Storyboard mode: one key frame per scene (for review) -----------------
+if (location.hash === "#storyboard") {
+  document.body.classList.add("sb");
+  document.getElementById("controls").remove(); document.getElementById("sceneName").remove(); document.getElementById("fit").remove();
+  const board = h("div", "board"); document.body.append(board);
+  SCENES.forEach(s => { const c = h("div", "cell"); board.append(c); const st = buildStage(); c.append(st.el); st.el.style.borderRadius = "0"; st.seek(keyTime(s));
+    const fitc = () => { st.el.style.transform = `scale(${c.clientWidth / 1080})`; }; fitc(); addEventListener("resize", fitc); });
+} else {
+  // ---- Player ---------------------------------------------------------------
+  const fit = document.getElementById("fit"), $ = id => document.getElementById(id);
+  const st = buildStage(); fit.append(st.el);
+  const poster = h("div", "poster"), big = h("button", null, null, "▶"); big.type = "button"; big.setAttribute("aria-label", "Reproducir"); poster.append(big); fit.append(poster);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t = 0, playing = false, last = 0, sound = true;
+
+  function resize() {
+    const rec = document.body.classList.contains("rec");
+    const w = Math.min(innerWidth - (rec ? 0 : 32), 1080), hh = innerHeight - (rec ? 0 : 130);
+    const s = Math.max(.2, Math.min(w, hh) / 1080);
+    fit.style.width = fit.style.height = 1080 * s + "px"; st.el.style.transform = `scale(${s})`;
+    $("controls").style.maxWidth = $("sceneName").style.maxWidth = Math.max(320, 1080 * s) + "px";
+  }
+  function show() {
+    st.seek(t); $("scrub").value = t;
+    const f = x => Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0");
+    $("time").textContent = f(t) + " / " + f(TOTAL);
+    const i = SCENES.findIndex(s => t < s.t1), sc = SCENES[i < 0 ? SCENES.length - 1 : i];
+    $("sceneName").textContent = (LANG === "es" ? "Escena " : "Scene ") + (SCENES.indexOf(sc) + 1) + " / " + SCENES.length + " · " + sc.name[LANG === "es" ? 0 : 1];
+    $("snd").textContent = LANG === "es" ? "Sonido" : "Sound"; $("rec").textContent = LANG === "es" ? "Modo grabación" : "Recording mode";
+    $("play").textContent = playing ? (LANG === "es" ? "❚❚ Pausa" : "❚❚ Pause") : (LANG === "es" ? "▶ Reproducir" : "▶ Play");
+    poster.style.display = (!playing && t === 0) ? "" : "none";
+  }
+  function frame(now) {
+    if (!playing) return;
+    const heard = sound ? Snd.time() : null;               // with sound on, the picture follows the audio clock
+    t = heard != null ? heard : t + (now - last) / 1000; last = now;
+    if (t >= TOTAL) { t = TOTAL; playing = false; Snd.stop(); }
+    show(); if (playing) requestAnimationFrame(frame);
+  }
+  function jump(dir) { const i = SCENES.findIndex(s => t < s.t1 - .01); const j = Math.max(0, Math.min(SCENES.length - 1, (i < 0 ? SCENES.length - 1 : i) + dir)); t = reduce ? keyTime(SCENES[j]) : SCENES[j].t0 + (j ? .25 : 0); if (playing && sound) Snd.start(t); show(); }
+  function toggle() {
+    if (reduce) { const i = SCENES.findIndex(s => t < keyTime(s) - .01); t = i < 0 ? 0 : keyTime(SCENES[i]); show(); return; }
+    if (playing) { playing = false; Snd.stop(); show(); return; }
+    if (t >= TOTAL) t = 0;
+    playing = true; last = performance.now(); if (sound) Snd.start(t); show(); requestAnimationFrame(frame);
+  }
+  function setRec(on) { document.body.classList.toggle("rec", on); resize(); if (on) { playing = false; Snd.stop(); t = 0; show(); setTimeout(() => { if (document.body.classList.contains("rec")) toggle(); }, 1500); } }
+
+  $("play").onclick = toggle; big.onclick = toggle; st.el.onclick = () => { if (!document.body.classList.contains("rec")) toggle(); };
+  $("prev").onclick = () => jump(-1); $("next").onclick = () => jump(1);
+  $("scrub").oninput = e => { playing = false; Snd.stop(); t = +e.target.value; show(); };
+  $("snd").onclick = () => { sound = !sound; $("snd").setAttribute("aria-pressed", sound); if (!sound) Snd.stop(); else if (playing) Snd.start(t); };
+  for (const l of ["es", "en"]) $("lang-" + l).onclick = () => { setLang(l); $("lang-es").setAttribute("aria-pressed", l === "es"); $("lang-en").setAttribute("aria-pressed", l === "en"); show(); };
+  $("rec").onclick = () => { if (sound) Snd.unlock(); location.hash = "rec"; };
+  addEventListener("hashchange", () => setRec(location.hash === "#rec"));
+  addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("rec")) { location.hash = ""; setRec(false); }
+    else if (e.target.tagName === "BUTTON" || e.target.tagName === "INPUT") return;
+    else if (e.key === " ") { e.preventDefault(); toggle(); }
+    else if (e.key === "ArrowRight") jump(1); else if (e.key === "ArrowLeft") jump(-1);
+  });
+  addEventListener("resize", resize);
+  resize(); show();
+  if (location.hash === "#rec") setRec(true);
+}
+</script>
+</body>
+</html>
