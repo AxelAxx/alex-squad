@@ -13,6 +13,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - The architect no longer holds a blueprint; its brain is centred over the goggles.
 - The reviewer's magnifier is now a holographic ring that shows the magnified eye, with a scan line and a check mark. Holographic items drop the dark outline and shimmer with scanlines.
 - The builder no longer carries a hammer; the hard hat identifies it.
+- Agent prompts address "the user" instead of naming the repo author.
+- xr-interaction and xr-performance now say so when a Meta VR skill they rely on is not loaded, instead of estimating comfort limits or guessing capture commands.
+- xr-interaction: the 0.5 m minimum applies to content the user looks at for long (menus, text), not to direct grab and touch.
+- unity-xr-terminal: compile checks and builds are described for projects without a `CI.BuildScript`.
 
 ## [0.1.0] - 2026-12-10
 
