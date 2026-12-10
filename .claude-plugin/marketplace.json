@@ -1,7 +1,7 @@
 {
   "name": "alex-squad",
   "description": "Alex's agent squads for Claude Code",
-  "owner": { "name": "Alex" },
+  "owner": { "name": "Alex Martínez" },
   "plugins": [
     {
       "name": "squad-unity-xr",

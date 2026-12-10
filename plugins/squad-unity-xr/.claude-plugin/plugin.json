@@ -2,7 +2,7 @@
   "name": "squad-unity-xr",
   "version": "0.1.2",
   "description": "Unity XR agent squad: senior architecture, code review, device performance, XR interaction and build/deploy, for Quest and PICO with Unity 6.",
-  "author": { "name": "Alex" },
+  "author": { "name": "Alex Martínez" },
   "license": "MIT",
   "keywords": ["unity", "xr", "vr", "mixed-reality", "quest", "pico", "agents"]
 }
