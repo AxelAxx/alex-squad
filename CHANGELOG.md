@@ -4,7 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-10
+
+### Changed
+- `xr-architect` runs on Fable (`model: fable`, Fable 5.2 today) instead of Opus: it is called rarely and its decisions are the costliest to undo. The other agents keep their models.
+- The card generator can show a display name for a model alias (`model_labels` in `tools/cards/cards.json`).
+
 ### Added
+- The explainer as a video at the top of the README section, and `tools/video/export_mp4.mjs`, which renders it to MP4.
 - One-minute animated explainer in `video/`: the agents come out of the pack and walk through a simple online VR project, with synthesised music and sound, Spanish and English captions and a recording mode.
 - README: a Packs section that lists XR Squad as the first pack.
 

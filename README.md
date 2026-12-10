@@ -14,7 +14,9 @@ This first pack is for Unity. Packs for Unreal and other stacks are planned.
 
 ### One-minute explainer
 
-[`video/index.html`](video/index.html) is an animated walk-through with music and sound, in Spanish and English: the agents come out of the pack and show what each one decides and delivers while setting up a simple online VR project with shared rooms that runs on several headsets. Open the file in a browser; it has a recording mode for capturing it as a video.
+https://github.com/user-attachments/assets/c100ce87-35f7-4165-95d7-0c425bdd01b4
+
+The video above is in Spanish. [`video/index.html`](video/index.html) is the interactive version, with music and sound, in Spanish and English: the agents come out of the pack and show what each one decides and delivers while setting up a simple online VR project with shared rooms that runs on several headsets. Open the file in a browser; it has a recording mode for capturing it as a video.
 
 ## squad-unity-xr
 
@@ -22,11 +24,13 @@ Five subagents for Unity 6 XR projects (Quest and PICO), plus a senior Unity XR 
 
 | Agent | Role | Model / effort | Writes code |
 |---|---|---|---|
-| xr-architect | Module boundaries, DI, platform layer, ADRs | opus / high | No |
+| xr-architect | Module boundaries, DI, platform layer, ADRs | fable / high | No |
 | xr-reviewer | Review before every commit | opus / medium | No |
 | xr-performance | Frame-time diagnosis on device | opus / high | No |
 | xr-interaction | XR interactions and comfort | sonnet / medium | Yes |
 | xr-builder | Compile, test, build APK, deploy, logcat | sonnet / low | No (runs commands) |
+
+`xr-architect` runs on Fable (Fable 5.2 today), so your Claude Code account needs access to that model. If it has none, change `model: fable` to `model: opus` in `plugins/squad-unity-xr/agents/xr-architect.md`.
 
 All five share one mascot: a lilac cube wearing a VR headset. Each agent is told apart by its accessory: a brain, an antenna, a magnifier, a hard hat or a lightning bolt. Sprites live in `assets/squad/`.
 

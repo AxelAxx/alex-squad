@@ -189,8 +189,9 @@ def card_base(a):
     for i, (key, val) in enumerate((("model", a["model"]), ("effort", a["effort"]), ("code", a["code"]))):
         cx = 44 + i * 224 + 107
         d.text((cx, 934), L[key], font=font("label", 16), fill=MUTED, anchor="mm")
-        f = fit(d, val.upper(), "display", 196, 32)
-        d.text((cx, 962), val.upper(), font=f, fill="white", anchor="mm")
+        shown = (CFG.get("model_labels", {}).get(val, val) if key == "model" else val).upper()
+        f = fit(d, shown, "display", 196, 32)
+        d.text((cx, 962), shown, font=f, fill="white", anchor="mm")
     # footer
     f = font("label", 18)
     d.text((48, 1010), f"{CFG['title']} · {CFG['subtitle']} · {CFG['series']}", font=f, fill=MUTED, anchor="lm")
