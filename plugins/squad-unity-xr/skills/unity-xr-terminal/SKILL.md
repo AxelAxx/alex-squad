@@ -24,7 +24,7 @@ Never say a change is done until it compiles with **0 `error CS`** and the relev
   -executeMethod CI.BuildScript.CheckCompile -logFile Logs/compile.log
 grep -E "error CS[0-9]+" Logs/compile.log | sort -u   # empty = OK
 ```
-The exit code is not always reliable for compile errors: always parse the log. Error format: `Assets/Path/File.cs(12,34): error CS0103: ...`.
+If the project has no `CI.BuildScript`, drop `-executeMethod`: Unity compiles every script when it opens the project, so the same log check works. The exit code is not always reliable for compile errors: always parse the log. Error format: `Assets/Path/File.cs(12,34): error CS0103: ...`.
 
 ## 2. Tests
 ```bash
@@ -38,7 +38,7 @@ Results are NUnit XML: read `/test-run/@failed` and each `test-case[@result='Fai
 "$UNITY" -batchmode -nographics -quit -projectPath "$PWD" -buildTarget Android \
   -executeMethod CI.BuildScript.BuildAndroid -customOut Builds/app.apk -dev -logFile Logs/build.log
 ```
-`BuildScript` must be a static method under an `Editor/` folder and call `EditorApplication.Exit(0|1)`. Expected settings: IL2CPP, ARM64 only, min API 29, Vulkan (OpenGLES3 fallback), Linear, ASTC, APK (not AAB) for sideload/MDM. `-dev` = Development + ConnectWithProfiler (never ship dev builds to guests). Unity 6 alternative: `-activeBuildProfile <asset> -build <path>`.
+`BuildScript` must be a static method under an `Editor/` folder and call `EditorApplication.Exit(0|1)`; `-customOut` and `-dev` are its own arguments, not Unity's. Expected settings: IL2CPP, ARM64 only, min API 29, Vulkan (OpenGLES3 fallback), Linear, ASTC, APK (not AAB) for sideload/MDM. `-dev` = Development + ConnectWithProfiler (never ship dev builds to guests). Without a build script, Unity 6 builds from a Build Profile: `-activeBuildProfile <asset> -build <path>`. If neither exists, report that the project needs a build script instead of adding one unasked.
 
 ## 4. Deploy and run (adb)
 ```bash
