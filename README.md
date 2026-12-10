@@ -66,14 +66,14 @@ Enable it only in Unity projects, in the project's `.claude/settings.json`.
 4. **xr-builder** compiles, tests and deploys to the headset.
 5. **xr-performance** measures on the headset when something is slow, and before each release.
 
-There is no general programmer agent, on purpose. A subagent starts without your conversation, so feature code is written by the main session, which loads the playbook and the project rules as skills. The agents take the work that is better done apart: deciding, reviewing with fresh eyes, running builds and measuring. `xr-interaction` is the one specialist that writes code. A new agent joins only if it beats the general-purpose agent on a real task, as [docs/TESTING.md](docs/TESTING.md) describes.
+There is no general programmer agent, on purpose. A subagent starts without your conversation, so feature code is written by the main session, which can load the playbook and the project rules as skills. The agents take the work that is better done apart: deciding, reviewing with fresh eyes, running builds and measuring. `xr-interaction` is the one specialist that writes code. A new agent joins only if it beats the general-purpose agent on a real task, as [docs/TESTING.md](docs/TESTING.md) describes.
 
 ### Calling the agents
 
-Claude does not always hand work to an agent on its own. In a first test on a small project, plain requests such as "review my changes" were answered by the main session three times out of three. Two things make it reliable:
+Claude does not always hand work to an agent on its own. In a first test on a small project, plain requests such as "review my changes" were answered by the main session three times out of three. Two things helped:
 
-- Name the agent in the request: "use the xr-reviewer agent to review my changes".
-- Or add rules like these to your project's `CLAUDE.md`:
+- Naming the agent in the request, as in "use the xr-reviewer agent to review my changes". This worked every time.
+- Rules in the project's `CLAUDE.md`, like the ones below. The reviewer rule worked; with the interaction rule Claude asked `xr-architect` first, because the project had no interaction stack. The builder and performance rules have not been tried yet.
 
 ```
 - Before every commit, have the xr-reviewer agent review the changes.
