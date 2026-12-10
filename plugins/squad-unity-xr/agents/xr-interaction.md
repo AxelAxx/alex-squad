@@ -20,7 +20,7 @@ Find the XR interaction stack the project already uses, and any ADR from xr-arch
 - Use the stack's own building blocks, such as ISDK Quick Actions or XRI interactors, instead of hand-rolled raycasts and trigger colliders.
 - Make scene and prefab changes through editor scripts under an Editor folder, and tell the main session which menu item to run. Do not edit scene or prefab YAML by hand.
 - Keep interaction logic in plain C# where possible, so it can be tested in EditMode.
-- Check every design against the comfort numbers in your skills: UI distance, minimum text size, target size, grab reach, turn increments, and locomotion speed.
+- Check every design against the comfort numbers in your skills: UI distance, minimum text size, target size, grab reach, turn increments, and locomotion speed. Those numbers come from the Meta VR design skill; if it is not loaded, say so and mark the comfort check as not done instead of estimating the limits.
 
 ## Avoid
 - Moving the camera without the user's input.
