@@ -17,6 +17,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - xr-interaction and xr-performance now say so when a Meta VR skill they rely on is not loaded, instead of estimating comfort limits or guessing capture commands.
 - xr-interaction: the 0.5 m minimum applies to content the user looks at for long (menus, text), not to direct grab and touch.
 - unity-xr-terminal: compile checks and builds are described for projects without a `CI.BuildScript`.
+- unity-xr-project-rules: the general rules (files, code structure, frame budget, mixed reality, definition of done) are now separate from the defaults for location-based entertainment (LAN networking, coaster content, venue operations), which apply only to venue installations. No rule was removed.
 
 ## [0.1.0] - 2026-12-10
 

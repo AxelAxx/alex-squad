@@ -1,11 +1,13 @@
 ---
 name: "unity-xr-project-rules"
-description: "Rules for safely editing Unity XR/MR projects (meta files, scenes, serialization, asmdefs) and mobile XR performance and netcode conventions; use whenever writing or changing C# in a Unity XR repo."
+description: "Rules for safely editing Unity XR/MR projects (meta files, scenes, serialization, asmdefs) and the mobile XR performance budget, plus defaults for location-based installations; use whenever writing or changing C# in a Unity XR repo."
 ---
 
-# Unity XR project rules (mixed reality for location-based entertainment)
+# Unity XR project rules
 
-Context: Unity 6 + URP, PICO 4 Ultra Enterprise / Quest 3 (Snapdragon XR2 Gen 2), passthrough MR, 72/90 Hz, experiences that must run 8 hours a day with real guests.
+Context: Unity 6 + URP on standalone headsets such as PICO 4 Ultra Enterprise and Quest 3 (Snapdragon XR2 Gen 2), VR or passthrough MR, 72/90 Hz.
+
+Sections 1 to 5 apply to every Unity XR project. The last part holds defaults for location-based entertainment (LBE) and applies only to that kind of project. When a project's CLAUDE.md or ADRs disagree with anything here, they win: report the difference instead of silently overriding it.
 
 ## 1. Files you must not break
 - Never create, edit or delete `.meta` files (they hold GUIDs; breaking them silently breaks references). Unity generates them.
@@ -20,6 +22,7 @@ Context: Unity 6 + URP, PICO 4 Ultra Enterprise / Quest 3 (Snapdragon XR2 Gen 2)
 - `[SerializeField] private` fields; `[FormerlySerializedAs("old")]` when renaming; never change the type of a serialized field without migration.
 - Do not use `?.` / `??` on UnityEngine.Object (overloaded null). Cache `Camera.main`.
 - Prefer interfaces + ScriptableObject config over singletons; keep logic testable outside MonoBehaviours.
+- Log with clear tags for logcat; never spam logs per frame.
 
 ## 3. Mobile XR performance budget
 - 90 Hz = 11.1 ms, 72 Hz = 13.9 ms per frame for everything. Measure on the headset, never trust the Editor.
@@ -33,20 +36,27 @@ Context: Unity 6 + URP, PICO 4 Ultra Enterprise / Quest 3 (Snapdragon XR2 Gen 2)
 
 ## 4. Mixed reality specifics
 - Passthrough (video see-through) is the background: camera clear colour with alpha 0. In MR you only render virtual elements; passthrough itself still costs GPU.
-- Occlusion with real objects: depth-only meshes from the digital twin (invisible geometry) for static elements + art direction that hides edges (smoke, particles, distance). Real-time depth only for close dynamic things.
-- Anchors: spatial anchors for content; shared spatial anchors or a calibration marker for colocation; relocalize when entering each room.
+- Occlusion with real objects: real-time depth for close dynamic things; depth-only meshes (invisible geometry) where the static surroundings are known in advance.
+- Anchors: spatial anchors for content; shared spatial anchors or a calibration marker for colocation.
 - Prefer OpenXR (vendor features enabled) to avoid lock-in to one headset vendor.
 
-## 5. Networking conventions
+## 5. Definition of done
+Compiles with 0 errors, tests pass, no new per-frame allocations, verified on a headset (FPS and logcat clean), and a one-line summary of what changed and any risk.
+
+## Defaults for location-based entertainment (LBE)
+
+Apply this part only when the project is a venue installation: a fixed site, an operator, a local network, and experiences that must run 8 hours a day with real guests. For any other project, such as a consumer app or an online multiplayer game, the networking stack and the operations model are architecture decisions: follow the project's ADRs, or raise them as open decisions instead of applying these defaults.
+
+### Networking conventions
 - Shared network core as a versioned UPM package: session, clock sync, story events, reconnection, operator controls. Variable parts behind interfaces, e.g. `IPositionSource` with `CoasterTrackSource` and `RoomColocationSource`, chosen by a ScriptableObject profile.
 - Default stack: Netcode for GameObjects on a local server/host, server-authoritative, LAN only. Simple broadcast signals (train position, operator cues) may use lightweight custom UDP. Photon only for internet/cross-site needs.
 - Events carry a timestamp from the shared clock so all headsets fire them together; late joiners receive the current scene and offset.
 - Coaster content is driven by track position (distance along a spline), not by elapsed time; correct drift at known points (lift hills, station).
 
-## 6. Operations-minded code
-- Kiosk-safe: no system UI dependencies, auto-recover on tracking loss or reconnect, one-button operator flow.
-- Log with clear tags for logcat; never spam logs per frame.
-- Feature flags/config over rebuilds when possible; versioned APKs deployed by MDM.
+### Mixed reality in a venue
+- Occlusion: build the depth-only meshes from the venue's digital twin, and use art direction that hides edges (smoke, particles, distance).
+- Colocation: relocalize when entering each room.
 
-## 7. Definition of done
-Compiles with 0 errors, tests pass, no new per-frame allocations, verified on a headset (FPS and logcat clean), and a one-line summary of what changed and any risk.
+### Operations-minded code
+- Kiosk-safe: no system UI dependencies, auto-recover on tracking loss or reconnect, one-button operator flow.
+- Feature flags/config over rebuilds when possible; versioned APKs deployed by MDM.

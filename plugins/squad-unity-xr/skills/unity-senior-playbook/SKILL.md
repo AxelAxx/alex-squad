@@ -5,7 +5,7 @@ description: Senior Unity XR architecture playbook - module boundaries with asse
 
 # Unity XR senior playbook
 
-This playbook describes how a senior Unity XR codebase is structured. It complements `unity-xr-project-rules` (file safety, frame budget, mixed reality and networking rules); read both. When this playbook and a project's CLAUDE.md disagree, the project's CLAUDE.md wins: report the difference instead of silently overriding it.
+This playbook describes how a senior Unity XR codebase is structured. It complements `unity-xr-project-rules` (file safety, frame budget, mixed reality rules and defaults for location-based installations); read both. When this playbook and a project's CLAUDE.md disagree, the project's CLAUDE.md wins: report the difference instead of silently overriding it.
 
 ## 1. Module boundaries with assembly definitions
 
@@ -273,7 +273,7 @@ Decide this explicitly per project and record it in an ADR. The Oculus XR plug-i
 |---|---|
 | Quest only, wants every Meta feature | OpenXR + Unity OpenXR: Meta, Meta XR Core SDK, Interaction SDK with the OVR backend (set up with Quick Actions) |
 | Quest and PICO, or other OpenXR headsets | OpenXR, Interaction SDK Essentials with Unity XR Hands, or XR Interaction Toolkit |
-| Mixed reality for location-based entertainment | OpenXR with vendor features enabled behind interfaces, as described in `unity-xr-project-rules` |
+| Mixed reality for location-based entertainment | OpenXR with vendor features enabled behind interfaces, plus the LBE defaults in `unity-xr-project-rules` |
 
 Hide vendor-specific APIs behind interfaces in `Core` (for example `IHandTracking`, `IPassthrough`), implemented in a platform assembly, so a second headset is a new implementation and not a rewrite.
 
