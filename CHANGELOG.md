@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- README: why there is no programmer agent, and how to make Claude call the agents (name them, or add rules to the project's `CLAUDE.md`).
+
 ### Changed
 - The cards show the model version each alias runs today (Fable 5.2, Opus 5.5, Sonnet 5.5).
 

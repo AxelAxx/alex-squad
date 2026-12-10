@@ -68,6 +68,21 @@ Enable it only in Unity projects, in the project's `.claude/settings.json`.
 
 There is no general programmer agent, on purpose. A subagent starts without your conversation, so feature code is written by the main session, which loads the playbook and the project rules as skills. The agents take the work that is better done apart: deciding, reviewing with fresh eyes, running builds and measuring. `xr-interaction` is the one specialist that writes code. A new agent joins only if it beats the general-purpose agent on a real task, as [docs/TESTING.md](docs/TESTING.md) describes.
 
+### Calling the agents
+
+Claude does not always hand work to an agent on its own. In a first test on a small project, plain requests such as "review my changes" were answered by the main session three times out of three. Two things make it reliable:
+
+- Name the agent in the request: "use the xr-reviewer agent to review my changes".
+- Or add rules like these to your project's `CLAUDE.md`:
+
+```
+- Before every commit, have the xr-reviewer agent review the changes.
+- Before adding a new system or module, ask the xr-architect agent for the design.
+- For grab, poke, ray, locomotion or world-space UI work, use the xr-interaction agent.
+- To compile, test, build or deploy, use the xr-builder agent.
+- When frame rate drops, and before a release, use the xr-performance agent.
+```
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
