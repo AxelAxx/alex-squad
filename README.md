@@ -66,6 +66,8 @@ Enable it only in Unity projects, in the project's `.claude/settings.json`.
 4. **xr-builder** compiles, tests and deploys to the headset.
 5. **xr-performance** measures on the headset when something is slow, and before each release.
 
+There is no general programmer agent, on purpose. A subagent starts without your conversation, so feature code is written by the main session, which loads the playbook and the project rules as skills. The agents take the work that is better done apart: deciding, reviewing with fresh eyes, running builds and measuring. `xr-interaction` is the one specialist that writes code. A new agent joins only if it beats the general-purpose agent on a real task, as [docs/TESTING.md](docs/TESTING.md) describes.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
