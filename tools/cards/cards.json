@@ -1,0 +1,33 @@
+{
+  "title": "XR SQUAD",
+  "subtitle": "UNITY VR AGENTS",
+  "pack_label": "STARTER PACK",
+  "series": "SERIES 1",
+  "count_label": "5 AGENT CARDS",
+  "for_label": "FOR CLAUDE CODE",
+  "disclaimer": "Unofficial. Not affiliated with Unity Technologies, Meta or Anthropic.",
+  "labels": {"when": "CALL IT WHEN", "delivers": "DELIVERS", "model": "MODEL", "effort": "EFFORT", "code": "WRITES CODE"},
+  "order": ["xr-architect", "xr-interaction", "xr-reviewer", "xr-builder", "xr-performance"],
+  "cards": {
+    "xr-architect": {
+      "when": "Before a new system, a module split, or choosing DI, async or the XR platform layer.",
+      "delivers": "ADRs, a module map and a migration plan."
+    },
+    "xr-interaction": {
+      "when": "Adding grab, poke, ray, locomotion, hand tracking or world-space UI, or when users report discomfort.",
+      "delivers": "Working interactions that follow the project's XR stack and comfort guidelines."
+    },
+    "xr-reviewer": {
+      "when": "After code changes and before every commit.",
+      "delivers": "A review of serialization, module boundaries, per-frame cost, async cancellation and XR input."
+    },
+    "xr-builder": {
+      "when": "To compile, run tests, build the APK and install it on a Quest or PICO headset.",
+      "delivers": "Build and test results, plus the logcat lines that matter."
+    },
+    "xr-performance": {
+      "when": "When frame rate drops, frames hitch, the headset heats up, or before a release.",
+      "delivers": "On-device measurements, the bottleneck classified and fixes ranked."
+    }
+  }
+}
