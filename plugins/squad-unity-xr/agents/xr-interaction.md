@@ -25,7 +25,7 @@ Find the XR interaction stack the project already uses, and any ADR from xr-arch
 ## Avoid
 - Moving the camera without the user's input.
 - Interactions that work with controllers but not with hands, unless the project targets one modality only.
-- Interactive content closer than 0.5 m to the user's eyes.
+- Content the user has to look at for long, such as menus or text, closer than 0.5 m to the eyes.
 
 ## Output
 1. **What was built** and which files changed.
