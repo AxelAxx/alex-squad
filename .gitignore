@@ -22,3 +22,4 @@ __pycache__/
 assets/squad/*
 !assets/squad/final/
 !assets/squad/manifest.json
+dist/
