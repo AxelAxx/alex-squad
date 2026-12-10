@@ -7,7 +7,7 @@
   "for_label": "FOR CLAUDE CODE",
   "disclaimer": "Unofficial. Not affiliated with Unity Technologies, Meta or Anthropic.",
   "labels": {"when": "CALL IT WHEN", "delivers": "DELIVERS", "model": "MODEL", "effort": "EFFORT", "code": "WRITES CODE"},
-  "model_labels": {"fable": "FABLE 5.2"},
+  "model_labels": {"fable": "FABLE 5.2", "opus": "OPUS 5.5", "sonnet": "SONNET 5.5"},
   "order": ["xr-architect", "xr-interaction", "xr-reviewer", "xr-builder", "xr-performance"],
   "cards": {
     "xr-architect": {

@@ -30,7 +30,7 @@ Five subagents for Unity 6 XR projects (Quest and PICO), plus a senior Unity XR 
 | xr-interaction | XR interactions and comfort | sonnet / medium | Yes |
 | xr-builder | Compile, test, build APK, deploy, logcat | sonnet / low | No (runs commands) |
 
-`xr-architect` runs on Fable (Fable 5.2 today), so your Claude Code account needs access to that model. If it has none, change `model: fable` to `model: opus` in `plugins/squad-unity-xr/agents/xr-architect.md`.
+The models are aliases that follow the newest version: today Fable 5.2, Opus 5.5 and Sonnet 5.5. `xr-architect` runs on Fable, so your Claude Code account needs access to that model. If it has none, change `model: fable` to `model: opus` in `plugins/squad-unity-xr/agents/xr-architect.md`.
 
 All five share one mascot: a lilac cube wearing a VR headset. Each agent is told apart by its accessory: a brain, an antenna, a magnifier, a hard hat or a lightning bolt. Sprites live in `assets/squad/`.
 

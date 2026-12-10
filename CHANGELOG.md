@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- The cards show the model version each alias runs today (Fable 5.2, Opus 5.5, Sonnet 5.5).
+
 ## [0.1.2] - 2026-12-10
 
 ### Changed
