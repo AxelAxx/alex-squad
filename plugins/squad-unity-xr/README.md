@@ -13,7 +13,7 @@ A Claude Code plugin with five subagents for Unity 6 XR projects on standalone h
 ## Install
 
 ```
-/plugin marketplace add <github-user>/alex-squad
+/plugin marketplace add AxelAxx/alex-squad
 /plugin install squad-unity-xr@alex-squad
 ```
 

@@ -43,7 +43,7 @@ The cards are generated from the agent files, this README and the sprite manifes
 ### Install
 
 ```
-/plugin marketplace add <github-user>/alex-squad
+/plugin marketplace add AxelAxx/alex-squad
 /plugin install squad-unity-xr@alex-squad
 ```
 
