@@ -101,7 +101,7 @@
           "frames": 10,
           "frame_ms": 140,
           "loop": true,
-          "action": "pulsa tres botones holográficos uno a uno"
+          "action": "pulsa tres botones holográficos uno a uno; un brillo de escaneo recorre las teclas"
         },
         "sleep": {
           "sheet": "final/anim-dormir/xr-interaction-dormir-sheet.png",
@@ -115,7 +115,7 @@
       }
     },
     "xr-builder": {
-      "accessory": "casco de obra amarillo y martillo holográfico",
+      "accessory": "casco de obra amarillo",
       "awake": "final/despierto/xr-builder.png",
       "sleep": "final/dormido/xr-builder-dormido.png",
       "animations": {
@@ -123,10 +123,10 @@
           "sheet": "final/anim-trabajo/xr-builder-trabajo-sheet.png",
           "gif": "final/anim-trabajo/xr-builder-trabajo.gif",
           "preview_x8": "final/anim-trabajo/xr-builder-trabajo-x8.gif",
-          "frames": 10,
-          "frame_ms": 120,
+          "frames": 9,
+          "frame_ms": 140,
           "loop": true,
-          "action": "martillea un bloque holográfico hasta completarlo"
+          "action": "apila tres bloques holográficos con la mano; la torre destella y vuelve a empezar"
         },
         "sleep": {
           "sheet": "final/anim-dormir/xr-builder-dormir-sheet.png",
@@ -135,7 +135,7 @@
           "frames": 8,
           "frame_ms": 220,
           "loop": true,
-          "action": "sentado, gafas apagadas, martillo en el suelo"
+          "action": "sentado, gafas apagadas"
         }
       }
     }
