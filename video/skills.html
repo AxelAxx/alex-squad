@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity Squad skills explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Same visual world as index.html (the card pack), on a 16:9 stage for a README.
+   A fixed 1920x1080 stage scaled to fit; every pixel is a function of one clock. */
+:root {
+  color-scheme: dark;
+  --bg: #0d0b1c; --stage: #141130; --panel: #1d1942; --line: #322c63; --ink: #f3f0ff; --muted: #aaa3cf; --lilac: #a78bfa; --holo: #3fd6e6;
+  --display: "Barlow Condensed", "Arial Narrow", "Bahnschrift", sans-serif;
+  --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--holo); outline-offset: 2px; }
+
+.fit { position: relative; flex: none; }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; border-radius: 28px;
+  background:
+    linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px) 0 0 / 60px 60px,
+    radial-gradient(1500px 800px at 50% 30%, #231c55 0%, var(--stage) 70%); }
+.scene, .abs { position: absolute; }
+.scene { inset: 0; }
+img.px { display: block; width: 100%; height: auto; }
+
+.caption { left: 160px; width: 1600px; text-align: center; font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1.08; }
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; color: var(--holo); }
+.headline { font-family: var(--display); font-weight: 700; font-size: 84px; line-height: 1.02; }
+.title { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 170px; line-height: .9; letter-spacing: .01em; text-align: center; }
+.sub { font-family: var(--display); font-weight: 700; font-size: 62px; color: var(--holo); letter-spacing: .04em; text-align: center; }
+
+.hnum { width: 84px; height: 84px; transform: rotate(45deg); display: grid; place-items: center; flex: none; margin: 0 14px; }
+.hnum b { transform: rotate(-45deg); font-family: var(--display); font-weight: 700; font-size: 42px; color: #120f26; }
+.hname { font-family: var(--display); font-weight: 700; font-size: 92px; line-height: 1; text-transform: uppercase; }
+.hrole { font-size: 32px; color: var(--muted); font-weight: 500; }
+.beat .lab { font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; }
+.beat .txt { font-size: 40px; font-weight: 500; line-height: 1.18; margin-top: 2px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { flex: none; width: 62px; height: 62px; border-radius: 50%; background: var(--holo); color: #120f26; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 38px; }
+.step .lab { font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1.1; }
+.step .txt { font-size: 31px; font-weight: 500; line-height: 1.2; color: var(--muted); margin-top: 4px; }
+
+.panel { background: var(--panel); border: 2px solid var(--line); border-radius: 22px; }
+.tag { right: 22px; top: 14px; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.box { border: 2px solid var(--line); border-radius: 14px; background: #262058; display: flex; flex-direction: column; justify-content: center; padding: 0 20px; font-size: 29px; font-weight: 600; line-height: 1.15; }
+.box small { font-size: 22px; font-weight: 500; color: var(--muted); }
+.arrow { font-size: 30px; color: var(--muted); text-align: center; }
+.note { font-size: 25px; color: var(--muted); font-weight: 500; line-height: 1.25; }
+.chip { border: 2px solid var(--line); border-radius: 999px; padding: 8px 20px; font-size: 25px; font-weight: 600; background: #262058; white-space: nowrap; }
+.mono { font-family: var(--mono); font-size: 23px; line-height: 1.7; white-space: pre; }
+.code { border-radius: 14px; background: #0f0c22; border: 2px solid var(--line); padding: 14px 20px; overflow: hidden; }
+.glow { border-radius: 14px; inset: -2px; border: 3px solid var(--holo); box-shadow: 0 0 24px rgba(63,214,230,.55); }
+.check { width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--line); background: #262058; flex: none; position: relative; }
+.check b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; color: #120f26; background: var(--holo); border-radius: 8px; }
+.row { display: flex; align-items: center; gap: 20px; font-size: 29px; font-weight: 500; line-height: 1.15; }
+.srow { display: flex; align-items: center; gap: 18px; padding: 0 18px; border-radius: 14px; border: 2px solid var(--line); background: #262058; }
+.srow i { flex: none; width: 20px; height: 20px; transform: rotate(45deg); }
+.srow .nm { font-family: var(--mono); font-size: 24px; flex: none; width: 300px; }
+.srow .ds { font-size: 23px; color: var(--muted); font-weight: 500; line-height: 1.15; }
+.dock .slot { width: 400px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; }
+.dock .bar { height: 6px; border-radius: 3px; left: 60px; width: 280px; top: 0; }
+.small { font-size: 22px; color: var(--muted); }
+
+.poster { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(13,11,28,.35); border-radius: inherit; }
+.poster button { width: 150px; height: 150px; border-radius: 50%; border: 0; background: var(--lilac); color: #120f26; font-size: 60px; cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.5); padding-left: 12px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; }
+.controls button { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; font-weight: 600; min-height: 40px; }
+.controls button[aria-pressed="true"] { background: var(--lilac); color: #120f26; border-color: var(--lilac); }
+.controls input[type=range] { flex: 1 1 200px; min-width: 0; accent-color: var(--lilac); }
+.controls .time { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 5.5em; text-align: right; }
+.sceneName { color: var(--muted); font-size: 14px; width: 100%; }
+body.rec .controls, body.rec .sceneName, body.rec .poster { display: none; }
+.hint { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font-weight: 600; padding: 0 16px; pointer-events: none; text-shadow: 0 2px 8px #000; }
+.hint:empty { display: none; }
+body.rec { padding: 0; background: #000; }
+body.rec .stage { border-radius: 0; }
+.board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: min(1900px, 100%); }
+.board .cell { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; }
+body.sb { display: block; height: auto; overflow: auto; }
+</style>
+</head>
+<body>
+<div class="fit" id="fit"></div>
+<div class="sceneName" id="sceneName" aria-live="polite"></div>
+<div class="controls" id="controls">
+  <button id="play" type="button">▶ Play</button>
+  <button id="prev" type="button" aria-label="Previous scene">‹</button>
+  <button id="next" type="button" aria-label="Next scene">›</button>
+  <input id="scrub" type="range" min="0" max="46" step="0.01" value="0" aria-label="Position in the video">
+  <span class="time" id="time">0:00 / 0:46</span>
+  <button id="snd" type="button" aria-pressed="true">Sound</button>
+  <button id="rec" type="button">Recording mode</button>
+</div>
+
+<script>
+"use strict";
+// ---- Script as data -------------------------------------------------------
+// Scene times fall on 2-second bar lines of the music (120 bpm).
+const TOTAL = 46, SW = 1920, SH = 1080;
+const REPO = "github.com/AxelAxx/alex-squad";
+const SK = {
+  "unity-playbook":      { n: "01", color: "#6366f1", banner: "Senior architecture playbook",
+    when: "Designing, writing or reviewing C# in a Unity project.",
+    teaches: "Assembly boundaries, a composition root, plain C# behind thin MonoBehaviours, async and tests." },
+  "unity-project-rules": { n: "02", color: "#f59e0b", banner: "Safe editing rules",
+    when: "Writing, moving or renaming scripts and assets in a Unity repo.",
+    teaches: "What not to break: meta files, scenes, prefabs and serialized fields. Plus the frame budget." },
+  "unity-mobile":        { n: "03", color: "#14b8a6", banner: "Phones and tablets",
+    when: "The project targets Android or iOS.",
+    teaches: "Safe area, pause and focus, frame rate, memory, heat, touch and testing on a device." },
+  "unity-android":       { n: "04", color: "#22c55e", banner: "Build, sign, run, release",
+    when: "Building for Android, preparing a Google Play release or reading device logs.",
+    teaches: "APK or AAB, IL2CPP and ARM64, signing, Play rules, Gradle, adb and logcat." },
+};
+const ORDER = Object.keys(SK);
+const SCENES = [
+  { id: "intro",               t0: 0,  t1: 6,  name: "The four skills" },
+  { id: "how",                 t0: 6,  t1: 16, name: "How a skill works" },
+  { id: "unity-playbook",      t0: 16, t1: 22, name: "unity-playbook" },
+  { id: "unity-project-rules", t0: 22, t1: 28, name: "unity-project-rules" },
+  { id: "unity-mobile",        t0: 28, t1: 34, name: "unity-mobile" },
+  { id: "unity-android",       t0: 34, t1: 40, name: "unity-android" },
+  { id: "end",                 t0: 40, t1: 46, name: "End card" },
+];
+const BY = Object.fromEntries(SCENES.map(s => [s.id, s]));
+const MATCH = "unity-project-rules";            // the skill the "how" scene shows loading
+const PROMPT = "> Rename the speed field on Player to moveSpeed";
+
+// ---- Tiny DOM helpers -----------------------------------------------------
+function h(tag, cls, css, kids) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (css) e.style.cssText = css;
+  if (kids != null) for (const k of [].concat(kids)) e.append(k instanceof Node ? k : document.createTextNode(k));
+  return e;
+}
+const at = (x, y, w, hh) => `left:${x}px;top:${y}px;` + (w != null ? `width:${w}px;` : "") + (hh != null ? `height:${hh}px;` : "");
+const tf = (x, y, r, s) => `translate(${x}px, ${y}px) rotate(${r || 0}deg) scale(${s == null ? 1 : s})`;
+
+// ---- Stage factory: everything on it is a function of one time value -------
+function buildStage() {
+  const anims = [];
+  const stage = h("div", "stage");
+  function track(el, prop, pts, ease) {
+    const p = pts.map(q => q.slice());
+    if (p[0][0] > 0) p.unshift([0, p[0][1]]);
+    if (p[p.length - 1][0] < TOTAL) p.push([TOTAL, p[p.length - 1][1]]);
+    const kf = p.map(([t, v]) => ({ [prop]: v, offset: Math.min(1, Math.max(0, t / TOTAL)), easing: ease || "cubic-bezier(.2,.7,.2,1)" }));
+    const a = el.animate(kf, { duration: TOTAL * 1000, fill: "both" });
+    a.pause(); anims.push(a);
+  }
+  const fade = (el, t, d) => track(el, "opacity", [[t, 0], [t + (d || .45), 1]], "linear");
+  function enter(el, t, dy, d) { fade(el, t, d); track(el, "transform", [[t, tf(0, dy == null ? 26 : dy)], [t + (d || .45), tf(0, 0)]]); }
+  function pop(el, t) { fade(el, t, .25); track(el, "transform", [[t, tf(0, 30, 0, .6)], [t + .28, tf(0, -10, 0, 1.06)], [t + .45, tf(0, 0, 0, 1)]]); }
+  const lit = (el, t0, t1) => track(el, "opacity", t1 == null ? [[t0, 0], [t0 + .25, 1]] : [[t0, 0], [t0 + .2, 1], [t1, 1], [t1 + .25, 0]], "linear");
+  function scene(sc) {
+    const e = h("div", "scene");
+    const a = sc.t0 === 0 ? [[0, 1]] : [[sc.t0 - .2, 0], [sc.t0 + .2, 1]];
+    const b = sc.t1 === TOTAL ? [] : [[sc.t1 - .2, 1], [sc.t1 + .2, 0]];
+    track(e, "opacity", a.concat(b), "linear");
+    stage.append(e);
+    return e;
+  }
+  const card = (id, w, css) => { const c = h("div", "abs", (css || "") + `width:${w}px;`), img = h("img", "px"); img.src = `assets/skill-${id}.png`; img.alt = id + " skill card"; c.append(img); return c; };
+
+  // ---- 0 · The four skill cards --------------------------------------------
+  {
+    const e = scene(BY.intro);
+    const ti = h("div", "abs title", at(0, 64, SW), "UNITY SQUAD"); enter(ti, .15, -24);
+    const su = h("div", "abs sub", at(0, 232, SW), "SKILLS FOR CLAUDE CODE"); enter(su, .35, -18);
+    e.append(ti, su);
+    ORDER.forEach((id, i) => {
+      const c = card(id, 330, at(795 + (i - 1.5) * 372, 372)), r = (i - 1.5) * 3.5, y = Math.abs(i - 1.5) * 12 - 12, t = .8 + i * .25;
+      track(c, "opacity", [[t, 0], [t + .2, 1]], "linear");
+      track(c, "transform", [[t, tf(0, 520, r * 3, .8)], [t + .5, tf(0, y - 14, r, 1.03)], [t + .7, tf(0, y, r, 1)]]);
+      e.append(c);
+    });
+    const c1 = h("div", "abs caption", "top:912px", "Four skills for Unity 6 apps and games."); track(c1, "opacity", [[2, 0], [2.4, 1], [3.7, 1], [4, 0]], "linear");
+    const c2 = h("div", "abs caption", "top:912px", "No agents. They teach the session you already have."); fade(c2, 4.1);
+    e.append(c1, c2);
+  }
+
+  // ---- 1 · How a skill works -----------------------------------------------
+  {
+    const sc = BY.how, e = scene(sc), t = sc.t0, T = [t + .8, t + 2.8, t + 4.8, t + 6.8];
+    const eb = h("div", "abs eyebrow", at(110, 56), "How a skill works"); enter(eb, t + .15);
+    const hd = h("div", "abs headline", at(110, 102, 1700), "A skill is a playbook Claude opens when the task calls for it."); enter(hd, t + .25);
+    hd.style.fontSize = "66px";
+    e.append(eb, hd);
+    const p = h("div", "abs panel", at(110, 236, 1010, 760));
+    p.append(h("div", "abs eyebrow", at(34, 22) + "font-size:26px;color:var(--lilac)", "Your Claude Code session"));
+    const n1 = h("div", "abs note", at(34, 70, 900), "Always in view: the name of each skill and when to use it."); fade(n1, T[0]); p.append(n1);
+    ORDER.forEach((id, i) => {
+      const r = h("div", "abs srow", at(34, 116 + i * 80, 942, 68), [h("i", null, "background:" + SK[id].color), h("div", "nm", null, id), h("div", "ds", null, SK[id].when)]);
+      enter(r, T[0] + .15 + i * .15, 14);
+      if (id === MATCH) { const g = h("div", "abs glow", "border-color:" + SK[id].color + ";box-shadow:0 0 24px " + SK[id].color + "aa"); lit(g, T[2]); r.append(g); }
+      p.append(r);
+    });
+    const ask = h("div", "abs code", at(34, 452, 942, 68));
+    const typed = h("div", "mono", "font-size:25px;line-height:36px;color:var(--ink)", PROMPT);
+    track(typed, "clipPath", [[T[1] + .1, "inset(0 100% 0 0)"], [T[1] + 1.5, "inset(0 0% 0 0)"]], `steps(${PROMPT.length}, end)`);
+    ask.append(typed); fade(ask, T[1] - .1, .3); p.append(ask);
+    const ld = h("div", "abs", at(34, 540, 942, 190) + "border-radius:14px;border:2px solid " + SK[MATCH].color + ";background:#221c4d;padding:14px 22px;transform-origin:50% 0");
+    ld.append(h("div", "mono", "font-size:22px;color:" + SK[MATCH].color, "SKILL.md loaded  ·  " + MATCH),
+      h("div", "note", "color:var(--ink);font-size:25px;margin-top:6px", "• Renaming a serialized field needs [FormerlySerializedAs]."),
+      h("div", "note", "color:var(--ink);font-size:25px", "• Move a script with git mv of the .cs and its .meta."),
+      h("div", "note", "color:var(--ink);font-size:25px", "• Do not edit scene or prefab YAML by hand."));
+    fade(ld, T[2] + .5, .3); track(ld, "transform", [[T[2] + .5, "scaleY(.2)"], [T[2] + .95, "scaleY(1)"]]);
+    p.append(ld);
+    enter(p, t + .5); e.append(p);
+    const col = h("div", "abs", at(1180, 250, 650) + "display:flex;flex-direction:column;gap:34px"); e.append(col);
+    [["Always in view", "Claude sees one short description per skill, not the whole text."],
+     ["You ask", "An ordinary request. You do not have to name the skill."],
+     ["It loads", "The request matches, so the full skill opens in the same session."],
+     ["Claude does the work", "Same context, no hand-off. Or call a skill yourself:", "/squad-unity:" + MATCH]
+    ].forEach((s, i) => { const x = h("div", "step", null, [h("div", "n", null, String(i + 1)), h("div", null, null, [h("div", "lab", null, s[0]), h("div", "txt", null, s[1])].concat(s[2] ? [h("div", "mono", "font-size:25px;color:var(--holo);margin-top:4px", s[2])] : []))]); enter(x, T[i]); col.append(x); });
+  }
+
+  // ---- 2..5 · One scene per skill ------------------------------------------
+  const PW = 1120;                                       // example panel width
+  const VIS = {
+    "unity-playbook"(p, t) {
+      [["App", "bootstrap and scenes"], ["Features", "Inventory · Shop · Save"], ["Core", "interfaces and rules in plain C#"]]
+        .forEach((b, i) => { const x = h("div", "abs box", at(36, 44 + i * 100, 470, 72), [b[0], h("small", null, null, b[1])]); enter(x, t + 1 + i * .3); p.append(x);
+          if (i < 2) { const a = h("div", "abs arrow", at(36, 113 + i * 100, 470), "↓"); fade(a, t + 1.3 + i * .3); p.append(a); } });
+      const n = h("div", "abs note", at(36, 336, 470), "One assembly per module. Dependencies point one way."); fade(n, t + 2); p.append(n);
+      const a = h("div", "abs box", at(570, 44, 510, 86), ["InventoryView : MonoBehaviour", h("small", null, null, "thin: reads input, shows state")]); enter(a, t + 2.6);
+      const ar = h("div", "abs arrow", at(570, 130, 510), "↓ calls"); fade(ar, t + 3);
+      const g = h("div", "abs glow", "border-color:#6366f1;box-shadow:0 0 24px rgba(99,102,241,.7)"); lit(g, t + 3.5);
+      const b = h("div", "abs box", at(570, 172, 510, 86), ["Inventory (plain C#)", h("small", null, null, "the rules, tested without a scene"), g]); enter(b, t + 3.1);
+      const ch = h("div", "abs", at(570, 286, 520) + "display:flex;flex-wrap:wrap;gap:10px");
+      ["Composition root", "Async with cancellation", "EditMode tests"].forEach((c, i) => { const x = h("div", "chip", "font-size:21px;padding:6px 14px", c); enter(x, t + 4 + i * .2, 14); ch.append(x); });
+      p.append(a, ar, b, ch);
+    },
+    "unity-project-rules"(p, t) {
+      const code = h("div", "abs code", at(36, 44, 640, 204));
+      [["-", "[SerializeField] private float speed;"], ["+", "[FormerlySerializedAs(\"speed\")]"], ["+", "[SerializeField] private float moveSpeed;"], [" ", ""], ["$", "git mv Player.cs Player.cs.meta Scripts/Player/"]]
+        .forEach((l, i) => { const x = h("div", "mono", "font-size:20px;color:" + (l[0] === "-" ? "#fca5a5" : l[0] === "+" ? "#86efac" : "var(--muted)"), l[0] + " " + l[1]); fade(x, t + 1 + i * .35, .25); code.append(x); });
+      enter(code, t + .8); p.append(code);
+      const n = h("div", "abs note", at(36, 268, 640), "A changed GUID or a lost field name breaks references without an error."); fade(n, t + 2.8); p.append(n);
+      ["The prefab keeps its value.", "The .meta file moves with its script.", "No scene or prefab is edited by hand."]
+        .forEach((c, i) => { const k = h("b", null, null, "✓"); const r = h("div", "abs row", at(720, 70 + i * 96, 380), [h("div", "check", null, k), c]); enter(r, t + 2.4 + i * .3); fade(k, t + 3.6 + i * .5, .2); p.append(r); });
+    },
+    "unity-mobile"(p, t) {
+      const ph = h("div", "abs", at(70, 30, 180, 340) + "border-radius:28px;border:6px solid #14b8a6;background:#0f0c22");
+      ph.append(h("div", "abs", at(52, 0, 64, 18) + "border-radius:0 0 12px 12px;background:#14b8a6"));
+      const safe = h("div", "abs", at(10, 34, 148, 262) + "border:3px dashed #fff;border-radius:10px"); fade(safe, t + 1.2);
+      const btn = h("div", "abs", at(22, 226, 124, 50) + "border-radius:12px;background:#facc15");
+      track(btn, "transform", [[t + 1.2, tf(0, 54)], [t + 1.9, tf(0, 0)]]); fade(btn, t + .9);
+      ph.append(btn, safe); enter(ph, t + .8); p.append(ph);
+      const n = h("div", "abs note", at(300, 44, 300), "The button moves inside Screen.safeArea, clear of the notch and the rounded corners."); fade(n, t + 1.6); p.append(n);
+      ["Safe area", "Pause and focus", "Frame rate", "Memory", "Heat", "Touch"].forEach((c, i) => {
+        const g = h("div", "abs glow", "border-radius:999px;border-color:#14b8a6;box-shadow:0 0 16px rgba(20,184,166,.6)");
+        const x = h("div", "abs chip", at(640 + (i % 2) * 230, 44 + Math.floor(i / 2) * 68, 214) + "text-align:center", [c, g]);
+        enter(x, t + 2.2 + i * .1, 14); lit(g, t + 2.9 + i * .38, t + 3.2 + i * .38); p.append(x); });
+      const d = h("div", "abs note", at(640, 262, 450), "The Device Simulator shows the screen shape. Speed and heat are measured on a real device."); fade(d, t + 4.4); p.append(d);
+    },
+    "unity-android"(p, t) {
+      [["Build", "IL2CPP · ARM64"], ["Package", "AAB for Play, APK to test"], ["Sign", "the keystore stays yours"], ["Install", "adb install -r"]]
+        .forEach((b, i) => { const bar = h("div", "abs", at(0, 0, 250, 8) + "background:#22c55e;transform-origin:0 50%");
+          const x = h("div", "abs box", at(36 + i * 268, 44, 250, 128) + "overflow:hidden", [b[0], h("small", null, null, b[1]), bar]);
+          enter(x, t + .8 + i * .2); track(bar, "transform", [[t + 1.5 + i * .7, "scaleX(0)"], [t + 2.1 + i * .7, "scaleX(1)"]], "linear"); p.append(x);
+          if (i < 3) { const a = h("div", "abs arrow", at(286 + i * 268, 86, 18), "›"); fade(a, t + 1 + i * .2); p.append(a); } });
+      const log = h("div", "abs code", at(36, 204, 1054, 108));
+      log.append(h("div", "mono", "color:var(--muted);font-size:21px", "$ adb logcat -v time Unity:V AndroidRuntime:E CRASH:V DEBUG:V '*:S'"), h("div", "note", null, "Then read the device log, filtered to Unity and crashes."));
+      enter(log, t + 4.2); p.append(log);
+      const n = h("div", "abs note", at(36, 332, 1054), "Passwords and the keystore are never written to a file, a commit or a command."); fade(n, t + 4.7); p.append(n);
+    },
+  };
+  ORDER.forEach(id => {
+    const sc = BY[id], a = SK[id], e = scene(sc), t = sc.t0;
+    const c = card(id, 500, at(90, 96)); pop(c, t + .1); e.append(c);
+    const hd = h("div", "abs", at(650, 70) + "display:flex;align-items:center;gap:26px", [
+      h("div", "hnum", "background:" + a.color, h("b", null, null, a.n)),
+      h("div", null, null, [h("div", "hname", null, id), h("div", "hrole", null, a.banner)])]);
+    enter(hd, t + .1, -20); e.append(hd);
+    const col = h("div", "abs", at(680, 232, PW - 30) + "display:flex;flex-direction:column;gap:18px"); e.append(col);
+    [["Loads when", a.when], ["Teaches", a.teaches]].forEach((b, i) => {
+      const x = h("div", "beat", null, [h("div", "lab", "color:" + a.color, b[0]), h("div", "txt", null, b[1])]);
+      enter(x, t + .45 + i * .9); col.append(x);
+    });
+    const p = h("div", "abs panel", at(680, 536, PW, 412) + "border-color:" + a.color + "66");
+    p.append(h("div", "abs tag", null, "example"));
+    enter(p, t + .6); VIS[id](p, t); e.append(p);
+  });
+
+  // ---- 6 · End card --------------------------------------------------------
+  {
+    const sc = BY.end, e = scene(sc), t = sc.t0;
+    ORDER.forEach((id, i) => {
+      const c = card(id, 300, at(90 + i * 150, 300)), r = (i - 1.5) * 6;
+      track(c, "opacity", [[t + .1 + i * .1, 0], [t + .3 + i * .1, 1]], "linear");
+      track(c, "transform", [[t + .1 + i * .1, tf(-60, 60, r - 10, .85)], [t + .7 + i * .1, tf(0, Math.abs(i - 1.5) * 16, r, 1)]]);
+      e.append(c);
+    });
+    const ti = h("div", "abs title", at(900, 236, 960) + "text-align:left;font-size:150px", "UNITY SQUAD"); enter(ti, t + .3);
+    const su = h("div", "abs sub", at(904, 382, 960) + "text-align:left;font-size:56px", "SKILLS FOR CLAUDE CODE"); enter(su, t + .45);
+    const ds = h("div", "abs", at(904, 472, 900) + "font-size:38px;font-weight:500;line-height:1.2", "Four skills for Unity 6 apps and games, on mobile and desktop."); enter(ds, t + .7);
+    const ins = h("div", "abs code", at(904, 592, 900));
+    ins.append(h("div", "mono", "font-size:26px", "/plugin marketplace add AxelAxx/alex-squad"), h("div", "mono", "font-size:26px", "/plugin install squad-unity@alex-squad"));
+    enter(ins, t + 1);
+    const ch = h("div", "abs", at(904, 734, 900) + "display:flex;gap:14px;align-items:center", [h("div", "chip", null, "Open source"), h("div", "chip", null, "MIT"), h("div", "mono", "font-size:26px;color:var(--holo);margin-left:10px", REPO)]); enter(ch, t + 1.3);
+    e.append(ti, su, ds, ins, ch);
+    e.append(h("div", "abs small", at(160, 1010, 1600) + "text-align:center", "Unofficial. Not affiliated with Unity Technologies or Anthropic. The panels in this video are illustrative examples, not recorded runs."));
+  }
+
+  // ---- The dock: which skill is on screen ----------------------------------
+  {
+    const first = BY[ORDER[0]], lastS = BY[ORDER[ORDER.length - 1]];
+    const d = h("div", "abs dock", at(160, 990, 1600, 70));
+    track(d, "opacity", [[first.t0 - .1, 0], [first.t0 + .3, 1], [lastS.t1 - .3, 1], [lastS.t1, 0]], "linear");
+    ORDER.forEach((id, i) => {
+      const sc = BY[id], slot = h("div", "abs slot", at(i * 400, 0));
+      track(slot, "opacity", [[sc.t0 - .1, .35], [sc.t0 + .2, 1], [sc.t1 - .2, 1], [sc.t1 + .1, .35]], "linear");
+      slot.append(h("div", "abs bar", "background:" + SK[id].color), h("div", null, "padding-top:16px", id.replace("unity-", "")));
+      d.append(slot);
+    });
+    stage.append(d);
+  }
+
+  return { el: stage, seek(t) { const ms = Math.max(0, Math.min(TOTAL, t)) * 1000; for (const a of anims) a.currentTime = ms; } };
+}
+const keyTime = s => s.t1 - .35;
+
+// ---- Sound: music and effects, synthesised and scheduled from the same clock
+const midi = m => 440 * Math.pow(2, (m - 69) / 12);
+function soundEvents() {                       // [time, kind, pitch]
+  const ev = [], add = (t, k, f) => ev.push([t, k, f]);
+  ORDER.forEach((_, i) => { add(.8 + i * .25, "flick"); add(1.3 + i * .25, "pop", midi([74, 78, 81, 86][i])); });
+  add(2, "tick"); add(4.1, "ding", midi(86));
+  SCENES.slice(1).forEach(s => add(s.t0 - .15, "whoosh"));
+  let t = BY.how.t0;
+  [.8, 2.8, 4.8, 6.8].forEach((d, i) => add(t + d, "blip", midi([69, 71, 74, 78][i])));
+  ORDER.forEach((_, i) => add(t + .95 + i * .15, "tick"));
+  for (let i = 0; i < 12; i++) add(t + 2.9 + i * .117, "key");
+  add(t + 4.8, "ding", midi(81)); add(t + 5.3, "thunk"); add(t + 5.75, "ding", midi(86)); add(t + 6.8, "ding", midi(90));
+  ORDER.forEach((id, i) => { const s = BY[id].t0; add(s + .1, "pop", midi(69 + i * 2)); add(s + .45, "tick"); add(s + 1.35, "tick"); });
+  t = BY["unity-playbook"].t0; [1, 1.3, 1.6].forEach(d => add(t + d, "tick")); add(t + 3.5, "ding", midi(81)); [4, 4.2, 4.4].forEach((d, i) => add(t + d, "blip", midi(74 + i * 4)));
+  t = BY["unity-project-rules"].t0; for (let i = 0; i < 5; i++) add(t + 1 + i * .35, "key"); [3.6, 4.1, 4.6].forEach((d, i) => add(t + d, "ding", midi([81, 83, 86][i])));
+  t = BY["unity-mobile"].t0; add(t + 1.2, "rise"); add(t + 1.9, "thunk"); for (let i = 0; i < 6; i++) add(t + 2.9 + i * .38, "blip", midi(74 + [0, 2, 4, 7, 9, 12][i]));
+  t = BY["unity-android"].t0; for (let i = 0; i < 4; i++) { add(t + 2.1 + i * .7, "thunk"); add(t + 2.14 + i * .7, "ding", midi([78, 81, 83, 86][i])); } add(t + 4.2, "tick");
+  t = BY.end.t0; ORDER.forEach((_, i) => add(t + .7 + i * .1, "pop", midi([74, 78, 81, 86][i]))); add(t + 1, "tick"); add(t + 1.3, "tick");
+  return ev;
+}
+const Snd = (() => {
+  let ctx, master, nbuf, run = null, base = 0;
+  function unlock() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      try { ctx = new AC(); } catch (e) { return false; }
+      master = ctx.createGain(); master.gain.value = 1.5;
+      const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+      nbuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return true;
+  }
+  function shape(g, t, peak, a, d) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); }
+  function tone(t, o) {
+    const a = o.a || .005, osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = o.type || "square"; osc.frequency.setValueAtTime(o.f, t); if (o.f2) osc.frequency.exponentialRampToValueAtTime(o.f2, t + a + o.d);
+    shape(g, t, o.g, a, o.d); osc.connect(g); g.connect(o.out || run.g); osc.start(t); osc.stop(t + a + o.d + .03); run.nodes.push(osc);
+  }
+  function noise(t, o) {
+    const a = o.a || .005, src = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = nbuf; src.loop = true; fl.type = o.type || "bandpass"; fl.Q.value = o.q || 1;
+    fl.frequency.setValueAtTime(o.f, t); if (o.f2) fl.frequency.exponentialRampToValueAtTime(o.f2, t + a + o.d);
+    shape(g, t, o.g, a, o.d); src.connect(fl); fl.connect(g); g.connect(run.g); src.start(t); src.stop(t + a + o.d + .03); run.nodes.push(src);
+  }
+  const FX = {
+    tick: t => tone(t, { f: 1500, d: .03, g: .045 }),
+    key: t => noise(t, { f: 2400, d: .025, g: .07, q: 3 }),
+    blip: (t, f) => tone(t, { type: "sine", f: f, f2: f * 1.5, d: .09, g: .13 }),
+    pop: (t, f) => tone(t, { type: "triangle", f: f * .6, f2: f, d: .12, g: .17 }),
+    ding: (t, f) => { tone(t, { type: "sine", f: f, d: .4, g: .11 }); tone(t, { type: "sine", f: f * 2, d: .25, g: .04 }); },
+    thunk: t => tone(t, { type: "sine", f: 170, f2: 55, d: .13, g: .28 }),
+    rise: t => tone(t, { type: "triangle", f: 330, f2: 990, d: .7, g: .06, a: .05 }),
+    flick: t => noise(t, { type: "highpass", f: 3000, d: .07, g: .08 }),
+    whoosh: t => noise(t, { f: 400, f2: 2600, d: .32, g: .09, a: .05, q: .8 }),
+  };
+  // D major: D, B minor, G, A. One bar is 2 s; the layers come in at scene starts taken from SCENES.
+  const CH = [[62, 66, 69], [59, 62, 66], [55, 59, 62], [57, 61, 64]], BASS = [38, 35, 43, 45], LEAD = [[78, 81], [78, 74], [79, 83], [81, 85]];
+  function music(from, at) {
+    const END = BY.end.t0, MID = BY.how.t0, FULL = BY[ORDER[0]].t0, TOP = BY[ORDER[2]].t0;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200; lp.connect(run.g);
+    for (let e = 0; e < END / .25; e++) {                    // eighth notes at 120 bpm, until the end card
+      const tt = e * .25; if (tt < from - .01) continue;
+      const bar = Math.floor(tt / 2) % 4, st = e % 8, mid = tt >= MID, full = tt >= FULL, t = at(tt);
+      tone(t, { f: midi(CH[bar][[0, 2, 1, 2, 0, 1, 2, 1][st]] + 12), d: .16, g: full ? .05 : .036, out: lp });
+      if (mid && st % 2 === 0) tone(t, { type: "triangle", f: midi(BASS[bar]), d: .24, g: .17 });
+      if (full && st % 4 === 0) tone(t, { type: "sine", f: 150, f2: 45, d: .16, g: .32 });
+      if (full && st % 4 === 2) noise(t, { f: 1800, d: .09, g: .06 });
+      if (full && st % 2 === 1) noise(t, { type: "highpass", f: 7000, d: .03, g: .03 });
+      if (tt >= TOP && st % 4 === 0) tone(t, { type: "triangle", f: midi(LEAD[bar][st / 4]), d: .42, g: .1 });
+    }
+    if (from <= END) {                                       // end card: land on the home chord and let it ring
+      [50, 62, 66, 69, 74].forEach(m => tone(at(END), { type: "triangle", f: midi(m), d: TOTAL - END - 1.2, g: .07, a: .02 }));
+      [74, 78, 81, 86, 90].forEach((m, i) => tone(at(END + .3 + i * .09), { f: midi(m), d: .3, g: .04, out: lp }));
+    }
+  }
+  function stop() {
+    if (!run) return;
+    for (const n of run.nodes) { try { n.stop(); } catch (e) {} }
+    run.g.disconnect(); run = null;
+  }
+  function start(from) {
+    stop(); if (!unlock()) return;
+    run = { g: ctx.createGain(), nodes: [] }; run.g.connect(master);
+    base = ctx.currentTime + .08 - from;
+    const at = tt => base + tt;
+    music(from, at);
+    for (const [tt, k, f] of soundEvents()) if (tt >= from - .01) FX[k](at(tt), f);
+  }
+  return { unlock, start, stop, time: () => (run && ctx.state === "running") ? Math.max(0, ctx.currentTime - base) : null };
+})();
+
+// ---- Storyboard mode: one key frame per scene (for review) -----------------
+if (location.hash === "#storyboard") {
+  document.body.classList.add("sb");
+  document.getElementById("controls").remove(); document.getElementById("sceneName").remove(); document.getElementById("fit").remove();
+  const board = h("div", "board"); document.body.append(board);
+  SCENES.forEach(s => { const c = h("div", "cell"); board.append(c); const st = buildStage(); c.append(st.el); st.el.style.borderRadius = "0"; st.seek(keyTime(s));
+    const fitc = () => { st.el.style.transform = `scale(${c.clientWidth / SW})`; }; fitc(); addEventListener("resize", fitc); });
+} else {
+  // ---- Player ---------------------------------------------------------------
+  const fit = document.getElementById("fit"), $ = id => document.getElementById(id);
+  const st = buildStage(); fit.append(st.el);
+  const poster = h("div", "poster"), big = h("button", null, null, "▶"); big.type = "button"; big.setAttribute("aria-label", "Play"); poster.append(big); fit.append(poster);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t = 0, playing = false, last = 0, sound = true;
+
+  function resize() {
+    const rec = document.body.classList.contains("rec");
+    const w = Math.min(innerWidth - (rec ? 0 : 32), SW), hh = innerHeight - (rec ? 0 : 130);
+    const s = Math.max(.15, Math.min(w / SW, hh / SH));
+    fit.style.width = SW * s + "px"; fit.style.height = SH * s + "px"; st.el.style.transform = `scale(${s})`;
+    $("controls").style.maxWidth = $("sceneName").style.maxWidth = Math.max(320, SW * s) + "px";
+  }
+  function show() {
+    st.seek(t); $("scrub").value = t;
+    const f = x => Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0");
+    $("time").textContent = f(t) + " / " + f(TOTAL);
+    const i = SCENES.findIndex(s => t < s.t1), sc = SCENES[i < 0 ? SCENES.length - 1 : i];
+    $("sceneName").textContent = "Scene " + (SCENES.indexOf(sc) + 1) + " / " + SCENES.length + " · " + sc.name;
+    $("play").textContent = playing ? "❚❚ Pause" : "▶ Play";
+    poster.style.display = (!playing && t === 0) ? "" : "none";
+  }
+  function frame(now) {
+    if (!playing) return;
+    const heard = sound ? Snd.time() : null;               // with sound on, the picture follows the audio clock
+    t = heard != null ? heard : t + (now - last) / 1000; last = now;
+    if (t >= TOTAL) { t = TOTAL; playing = false; Snd.stop(); }
+    show(); if (playing) requestAnimationFrame(frame);
+  }
+  function jump(dir) { const i = SCENES.findIndex(s => t < s.t1 - .01); const j = Math.max(0, Math.min(SCENES.length - 1, (i < 0 ? SCENES.length - 1 : i) + dir)); t = reduce ? keyTime(SCENES[j]) : SCENES[j].t0 + (j ? .25 : 0); if (playing && sound) Snd.start(t); show(); }
+  function toggle() {
+    if (reduce) { const i = SCENES.findIndex(s => t < keyTime(s) - .01); t = i < 0 ? 0 : keyTime(SCENES[i]); show(); return; }
+    if (playing) { playing = false; Snd.stop(); show(); return; }
+    if (t >= TOTAL) t = 0;
+    playing = true; last = performance.now(); if (sound) Snd.start(t); show(); requestAnimationFrame(frame);
+  }
+  const hint = h("div", "hint"); fit.append(hint); let recTimer = 0;
+  function setRec(on) {                                   // page state, never the URL: a reload always comes back with controls
+    document.body.classList.toggle("rec", on); clearTimeout(recTimer); playing = false; Snd.stop(); resize();
+    hint.textContent = on ? "The video starts in 3 seconds. Click the video or press Esc to leave." : "";
+    if (on) { t = 0; show(); recTimer = setTimeout(() => { hint.textContent = ""; toggle(); }, 3000); } else show();
+  }
+
+  $("scrub").max = TOTAL;
+  $("play").onclick = toggle; big.onclick = toggle; st.el.onclick = () => { if (document.body.classList.contains("rec")) setRec(false); else toggle(); };
+  $("prev").onclick = () => jump(-1); $("next").onclick = () => jump(1);
+  $("scrub").oninput = e => { playing = false; Snd.stop(); t = +e.target.value; show(); };
+  $("snd").onclick = () => { sound = !sound; $("snd").setAttribute("aria-pressed", sound); if (!sound) Snd.stop(); else if (playing) Snd.start(t); };
+  $("rec").onclick = () => { if (sound) Snd.unlock(); setRec(true); };
+  addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("rec")) setRec(false);
+    else if (e.target.tagName === "BUTTON" || e.target.tagName === "INPUT") return;
+    else if (e.key === " ") { e.preventDefault(); toggle(); }
+    else if (e.key === "ArrowRight") jump(1); else if (e.key === "ArrowLeft") jump(-1);
+  });
+  addEventListener("resize", resize);
+  resize(); show();
+}
+</script>
+</body>
+</html>

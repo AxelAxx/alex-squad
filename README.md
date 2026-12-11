@@ -108,6 +108,10 @@ The planted defects turned out to be easy to find, so this test cannot tell a be
 
 Platforms are not separate squads either. Most of a Unity codebase is the same on every platform; what differs is building, signing, running on a device and store rules, and only that part gets a skill per platform. Android is included. Skills for iOS and for desktop releases (signing, notarization, stores) are not written yet; the two general skills already apply on those platforms.
 
+### How the skills work, in 46 seconds
+
+[`video/skills.html`](video/skills.html) is a short explainer in English, with music and sound: what Claude sees of a skill, how a request makes one load into the same session, and what each of the four teaches. Open the file in a browser; it has a recording mode. The panels in it are illustrative examples, not recorded runs. `tools/video/export_mp4.mjs` renders it to an MP4 (the command is at the top of that file).
+
 ### The skill cards
 
 | | | | |
