@@ -83,6 +83,17 @@ If you want one fixed check, keep it to a review of the finished change, in your
 - Before every commit, have the xr-reviewer agent review the changes.
 ```
 
+### What the tests showed
+
+Two small tests on synthetic projects compared each agent with the main session alone, both on Opus 5.5. The second had two runs per case and checked every result in Unity:
+
+- **xr-reviewer:** no gain shown in either test. In the second, with 17 planted defects and 6 decoys, the agent's own reports had all 17 both times, and the main session alone found 16 and 17. Nobody reported a decoy. The agent cost about 1.3 to 1.5 times more, and in one run the main session's summary of the agent's report left out three minor findings.
+- **xr-interaction:** the same working result with and without it. With the agent, the scene and prefab changes came as an editor script with a menu item, together with comfort numbers. Without it they came as hand-edited YAML, which loaded fine, and one run moved a menu closer than the 0.5 m limit. The runs without the agent also had the rules skill and the Meta plugin off, so this does not say whether the agent or its skills made the difference.
+- **xr-architect:** inconclusive. Its one valid run passed 10 of 10 checks against 8 and 9 for the main session alone, at 2.5 to 3 times the cost and time.
+- **xr-builder** and **xr-performance** have not been run: they need a real project and a connected headset.
+
+The projects were written and graded by the same model family that was tested, and nothing ran on a device. By the rule above, the reviewer is the first candidate to become a skill; it has not been changed yet. The method is in [docs/TESTING.md](docs/TESTING.md).
+
 ## squad-unity
 
 **Four skills. No agents.** Senior Unity know-how for apps and games on mobile and desktop, loaded into the Claude Code session you already have.
