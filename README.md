@@ -9,7 +9,7 @@ My agent squads for Claude Code, packaged as a plugin marketplace. Each squad sh
 | Pack | Plugin | For | Status |
 |---|---|---|---|
 | **XR Squad · Unity VR Agents** | `squad-unity-xr` | Unity 6 XR on Quest and PICO | New pack added |
-| **Unity Squad** | `squad-unity` | Unity 6 apps and games on mobile and desktop | New: skills only, tested on a small synthetic project |
+| **Unity Squad · Skills** | `squad-unity` | Unity 6 apps and games on mobile and desktop | New: four skills, no agents |
 
 Both packs are for Unity. Packs for Unreal and other stacks are planned.
 
@@ -85,20 +85,56 @@ If you want one fixed check, keep it to a review of the finished change, in your
 
 ## squad-unity
 
-Four skills, and no subagents, for Unity 6 projects that are not XR: apps and games on mobile and desktop.
+**Four skills. No agents.** Senior Unity know-how for apps and games on mobile and desktop, loaded into the Claude Code session you already have.
 
 ![Unity Squad skill cards: one card per skill](assets/cards/skills-hero.png)
 
-| Skill | Scope |
-|---|---|
-| `unity-playbook` | Assembly boundaries, composition root, plain C# behind thin MonoBehaviours, ScriptableObjects, async, hot paths, platform code behind interfaces, testing |
-| `unity-project-rules` | Safe editing of meta files, scenes, prefabs and serialized fields; the frame budget; definition of done |
-| `unity-mobile` | What Android and iOS share: safe area, pause and focus, frame rate, memory, heat, touch, testing on a device |
-| `unity-android` | APK or AAB, IL2CPP and ARM64, signing, Google Play requirements, Gradle and manifest, adb and logcat |
+### How it works, in 46 seconds
+
+https://github.com/user-attachments/assets/aa847b16-3c16-45f2-a0de-44b2ce27d485
+
+A skill is a playbook that Claude opens when the task calls for it:
+
+1. **Always in view.** Claude sees one short description per skill, not the whole text.
+2. **You ask.** An ordinary request. You do not have to name the skill.
+3. **It loads.** When the request matches, the full skill opens in the same session.
+4. **Claude does the work.** Same context, no hand-off. You can also call a skill yourself: `/squad-unity:unity-android`.
+
+![How a skill works: the session sees one line per skill, a request matches one, and that skill loads](assets/cards/skills-how-it-works.png)
+
+The video is in English, with music and sound. [`video/skills.html`](video/skills.html) is the interactive version: open the file in a browser to play, pause and move between scenes. The panels are illustrative examples, not recorded runs.
+
+### The four skills
+
+| | | | |
+|---|---|---|---|
+| ![unity-playbook](assets/cards/skill-unity-playbook.gif) | ![unity-project-rules](assets/cards/skill-unity-project-rules.gif) | ![unity-mobile](assets/cards/skill-unity-mobile.gif) | ![unity-android](assets/cards/skill-unity-android.gif) |
+
+| Skill | Loads when | Teaches |
+|---|---|---|
+| `unity-playbook` | Designing, writing or reviewing C# in a Unity project | Assembly boundaries, composition root, plain C# behind thin MonoBehaviours, ScriptableObjects, async, hot paths, platform code behind interfaces, testing |
+| `unity-project-rules` | Writing, moving or renaming scripts and assets | Safe editing of meta files, scenes, prefabs and serialized fields; the frame budget; definition of done |
+| `unity-mobile` | The project targets Android or iOS | What the two share: safe area, pause and focus, frame rate, memory, heat, touch, testing on a device |
+| `unity-android` | Building for Android, preparing a Google Play release or reading device logs | APK or AAB, IL2CPP and ARM64, signing, Google Play requirements, Gradle and manifest, adb and logcat |
+
+### Install
+
+```
+/plugin marketplace add AxelAxx/alex-squad
+/plugin install squad-unity@alex-squad
+```
+
+Enable it only in Unity projects. It works next to the official Unity plugin for Claude Code (`unity`) and does not repeat what that plugin covers: UI, purchases, ads, multiplayer, packages and the Unity CLI. In a Unity XR project, enable `squad-unity-xr` instead of this pack, not both, because the XR pack has its own copy of the playbook and the rules.
+
+### Why skills and not agents
 
 This pack is built the other way round from the XR one: the knowledge is in skills that the main session loads when a task needs them, and there are no agents. A post on the claude.dev blog, [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), reports that a single agent using skills often did better than a fixed team of specialists. The first test of the XR pack, one run per agent on a small project, pointed the same way: the architect agent met its checklist at about three times the cost of the main session alone, while the reviewer found one more planted defect than the main session did. So the architect became a playbook, and a reviewer agent was kept at first.
 
-The pack's own first test then removed that agent. On a small synthetic mobile project, two runs per case, with the pack against without it:
+Platforms are not separate squads either. Most of a Unity codebase is the same on every platform; what differs is building, signing, running on a device and store rules, and only that part gets a skill per platform. Android is included. Skills for iOS and for desktop releases (signing, notarization, stores) are not written yet; the two general skills already apply on those platforms.
+
+### What the first test showed
+
+The pack's own first test removed the reviewer agent. On a small synthetic mobile project, two runs per case, with the pack against without it:
 
 - A `unity-reviewer` agent and the main session alone both found 10 of 10 planted defects in both runs. The agent cost about 1.8 times more and took twice as long, so it was removed.
 - `unity-project-rules` loaded without being named in both runs. With it, neither run edited the prefab by hand while renaming a serialized field; without it, both did. The cost was the same.
@@ -106,27 +142,9 @@ The pack's own first test then removed that agent. On a small synthetic mobile p
 
 The planted defects turned out to be easy to find, so this test cannot tell a better reviewer from an ordinary one. `unity-mobile` and `unity-android` have not been tested, and nothing has been tested on a real project. The method is in [docs/TESTING.md](docs/TESTING.md).
 
-Platforms are not separate squads either. Most of a Unity codebase is the same on every platform; what differs is building, signing, running on a device and store rules, and only that part gets a skill per platform. Android is included. Skills for iOS and for desktop releases (signing, notarization, stores) are not written yet; the two general skills already apply on those platforms.
+### Cards and video, from the source
 
-### How the skills work, in 46 seconds
-
-[`video/skills.html`](video/skills.html) is a short explainer in English, with music and sound: what Claude sees of a skill, how a request makes one load into the same session, and what each of the four teaches. Open the file in a browser; it has a recording mode. The panels in it are illustrative examples, not recorded runs. `tools/video/export_mp4.mjs` renders it to an MP4 (the command is at the top of that file).
-
-### The skill cards
-
-| | | | |
-|---|---|---|---|
-| ![unity-playbook](assets/cards/skill-unity-playbook.gif) | ![unity-project-rules](assets/cards/skill-unity-project-rules.gif) | ![unity-mobile](assets/cards/skill-unity-mobile.gif) | ![unity-android](assets/cards/skill-unity-android.gif) |
-
-A skill card is a different kind of card from an agent card: cut corners, an emblem instead of the mascot, and when the skill loads instead of which model runs it. The cards are generated from the skill files and `tools/cards/skill_cards.json`: `python tools/cards/make_skill_cards.py`.
-
-### Install
-
-```
-/plugin install squad-unity@alex-squad
-```
-
-Enable it only in Unity projects. It works next to the official Unity plugin for Claude Code (`unity`) and does not repeat what that plugin covers: UI, purchases, ads, multiplayer, packages and the Unity CLI. In a Unity XR project, enable `squad-unity-xr` instead of this pack, not both, because the XR pack has its own copy of the playbook and the rules.
+A skill card is a different kind of card from an agent card: cut corners, an emblem instead of the mascot, and when the skill loads instead of which model runs it. The cards are generated from the skill files and `tools/cards/skill_cards.json` with `python tools/cards/make_skill_cards.py`. `tools/video/export_mp4.mjs` renders the explainer to an MP4; the command is at the top of that file.
 
 ## Contributing
 
