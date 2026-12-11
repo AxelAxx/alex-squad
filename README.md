@@ -60,6 +60,8 @@ Enable it only in Unity projects, in the project's `.claude/settings.json`.
 
 ### Workflow
 
+A typical order, not a pipeline to run on every change:
+
 1. **xr-architect** designs and writes an ADR.
 2. The main session implements; **xr-interaction** builds interactions.
 3. **xr-reviewer** reviews the diff before each commit.
@@ -70,17 +72,14 @@ There is no general programmer agent, on purpose. A subagent starts without your
 
 ### Calling the agents
 
-Claude does not always hand work to an agent on its own. In a first test on a small project, plain requests such as "review my changes" were answered by the main session three times out of three. Two things helped:
+Claude decides when to hand work to an agent, and on a small task it usually does the work itself. In a first test on a small project, plain requests such as "review my changes" were answered by the main session three times out of three. That is expected: Anthropic's [guidance on multi-agent systems](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them) is to start with one agent and add others only for a reason, and a hand-off that is made mandatory adds cost.
 
-- Naming the agent in the request, as in "use the xr-reviewer agent to review my changes". This worked every time.
-- Rules in the project's `CLAUDE.md`, like the ones below. The reviewer rule worked; with the interaction rule Claude asked `xr-architect` first, because the project had no interaction stack. The builder and performance rules have not been tried yet.
+Name an agent when you want what it adds: a separate context, a different model or fewer tools. For example, "use the xr-reviewer agent to review my changes". In the same test this worked every time.
+
+If you want one fixed check, keep it to a review of the finished change, in your project's `CLAUDE.md`. It adds a full agent run to every commit:
 
 ```
 - Before every commit, have the xr-reviewer agent review the changes.
-- Before adding a new system or module, ask the xr-architect agent for the design.
-- For grab, poke, ray, locomotion or world-space UI work, use the xr-interaction agent.
-- To compile, test, build or deploy, use the xr-builder agent.
-- When frame rate drops, and before a release, use the xr-performance agent.
 ```
 
 ## Contributing
