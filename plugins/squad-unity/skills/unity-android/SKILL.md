@@ -23,12 +23,12 @@ Check the project's Unity version before relying on a number here: the facts bel
 - With Auto Graphics API on, Unity tries Vulkan and falls back to OpenGL ES 3.x.
 - A development build is for testing only. Uploading one to a store, or handing one to players, is the user's decision and usually a mistake.
 
-With the Unity CLI: `unity build --profile <name>` or `unity build --target Android --android-export-type apk|aab --output <path>`. Judge the result from the CLI's exit code and result document, or from the build log when using the Editor in batch mode directly.
+With the Unity CLI, an Android build needs a Build Profile (`unity build --profile <name> --output <path>`, Unity 6 or later) or the project's own build method (`--target Android --execute-method <Class.Method>`); `--android-export-type apk|aab` chooses the output. `unity build --list-profiles` shows the profiles the project has. If the project has neither a profile nor a build method, say so instead of adding one unasked. Judge the result from the CLI's exit code and result document, or from the build log when using the Editor in batch mode directly.
 
 ## 3. Signing
 - Unity signs with a debug key by default. A build signed that way cannot be published.
 - A release needs the project's keystore and key alias. Unity does not store the passwords, and neither should the repository: do not write a keystore, a password or a base64 copy of either into a file, a commit or a command you echo. Ask the user to supply them, or to run the signed build themselves.
-- In CI the Unity CLI reads the passwords from `UNITY_ANDROID_KEYSTORE_PASSWORD` and `UNITY_ANDROID_KEY_ALIAS_PASSWORD`, which keeps them out of the command line.
+- In CI, when the keystore is passed with `--android-keystore-base64`, the Unity CLI reads the passwords from `UNITY_ANDROID_KEYSTORE_PASSWORD` and `UNITY_ANDROID_KEY_ALIAS_PASSWORD`. That keeps them out of the command you type and out of CI logs; the CLI still passes them to the Editor process as arguments, so they are visible in the process list of the build machine.
 - Losing the keystore, or leaking it, cannot be undone from the project. Treat every operation on it as the user's.
 
 ## 4. API levels and Google Play rules

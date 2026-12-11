@@ -7,7 +7,7 @@ description: What Unity apps and games on Android and iOS have in common - safe 
 
 This skill covers what Android and iOS share. Building, signing and store rules differ by platform and live in their own skills (`unity-android`). Architecture and file safety are in `unity-playbook` and `unity-project-rules`. For UI frameworks, in-app purchases, ads, notifications and localization, use the official Unity plugin's skills when it is installed.
 
-Check the project's Unity version before relying on a detail here: the facts below were read in the Unity 6.0 documentation, and the sources are listed at the end.
+Check the project's Unity version before relying on a detail here. The API behaviour below was read in the Unity 6.0 documentation, listed at the end; the advice built on it (when to save, what to test) is practice, not a quotation.
 
 ## 1. Screen: safe area and cutouts
 - `Screen.safeArea` is a `Rect` in pixels, with its origin at the bottom left, that excludes notches and rounded corners. `Screen.cutouts` lists the areas that display nothing.
@@ -18,11 +18,11 @@ Check the project's Unity version before relying on a detail here: the facts bel
 ## 2. Lifecycle: pause and focus
 - `OnApplicationPause(true)` arrives when the app goes to the background; `OnApplicationFocus(false)` when it loses focus without pausing.
 - On Android, opening the on-screen keyboard sends `OnApplicationFocus(false)`. Do not pause the game or mute audio on focus loss alone.
-- Save on pause. The operating system can end a backgrounded app without another callback, so treat `OnApplicationQuit` as something that may not run on a phone.
+- Save on pause. This is practice, not a rule from the Unity pages listed below: a phone's operating system can end a backgrounded app without telling it, so do not count on `OnApplicationQuit` running.
 - On resume, expect that time has passed: refresh timers, network sessions and anything that depends on the clock.
 
 ## 3. Frame rate and battery
-- With the default settings (`Application.targetFrameRate` at -1 and `QualitySettings.vSyncCount` at 0) Android and iOS render at 30 fps. Set the target frame rate on purpose at start-up, and lower it on screens that do not need it, such as menus.
+- When `Application.targetFrameRate` is left at its default of -1 and `QualitySettings.vSyncCount` is 0, Android and iOS render at 30 fps. Set the target frame rate on purpose at start-up, and lower it on screens that do not need it, such as menus.
 - The frame budget follows from that choice (`unity-project-rules`, section 3).
 
 ## 4. Memory
