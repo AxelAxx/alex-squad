@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- `squad-unity` plugin 0.1.0, a general Unity pack for apps and games on mobile and desktop: the skills `unity-playbook`, `unity-project-rules`, `unity-mobile` and `unity-android`, and one agent, `unity-reviewer`, for a single review of a finished change. `unity-playbook` and `unity-project-rules` are the platform-neutral parts of the XR pack's playbook and rules. Not yet tested on a real project.
+- `docs/TESTING.md`: how a skill is tested (main session with the pack against without it) and the tasks for `squad-unity`.
+
 ## [0.1.3] - 2026-12-11
 
 ### Added

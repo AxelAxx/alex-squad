@@ -9,8 +9,9 @@ My agent squads for Claude Code, packaged as a plugin marketplace. Each squad sh
 | Pack | Plugin | For | Status |
 |---|---|---|---|
 | **XR Squad · Unity VR Agents** | `squad-unity-xr` | Unity 6 XR on Quest and PICO | New pack added |
+| **Unity Squad** | `squad-unity` | Unity 6 apps and games on mobile and desktop | New, not yet tested on a real project |
 
-This first pack is for Unity. Packs for Unreal and other stacks are planned.
+Both packs are for Unity. Packs for Unreal and other stacks are planned.
 
 ### One-minute explainer
 
@@ -81,6 +82,35 @@ If you want one fixed check, keep it to a review of the finished change, in your
 ```
 - Before every commit, have the xr-reviewer agent review the changes.
 ```
+
+## squad-unity
+
+Four skills and one subagent for Unity 6 projects that are not XR: apps and games on mobile and desktop.
+
+| Skill | Scope |
+|---|---|
+| `unity-playbook` | Assembly boundaries, composition root, plain C# behind thin MonoBehaviours, ScriptableObjects, async, hot paths, platform code behind interfaces, testing |
+| `unity-project-rules` | Safe editing of meta files, scenes, prefabs and serialized fields; the frame budget; definition of done |
+| `unity-mobile` | What Android and iOS share: safe area, pause and focus, frame rate, memory, heat, touch, testing on a device |
+| `unity-android` | APK or AAB, IL2CPP and ARM64, signing, Google Play requirements, Gradle and manifest, adb and logcat |
+
+| Agent | Role | Model / effort | Writes code |
+|---|---|---|---|
+| unity-reviewer | One review of a finished change, before it is committed | opus / medium | No |
+
+This pack is built the other way round from the XR one: the knowledge is in skills that the main session loads when a task needs them, and there is one agent. Anthropic's [note on agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) reports that a single agent using skills often did better than a fixed team of specialists, and the first test of the XR pack pointed the same way: the architect agent met its checklist at about three times the cost of the main session alone, while the reviewer found one more planted defect than the main session did. So the architect became a playbook, and the reviewer stayed as one check of a finished change.
+
+Platforms are not separate squads either. Most of a Unity codebase is the same on every platform; what differs is building, signing, running on a device and store rules, and only that part gets a skill per platform. Android is included. Skills for iOS and for desktop releases are not written yet: the two general skills already apply there, and desktop builds need no extra steps.
+
+### Install
+
+```
+/plugin install squad-unity@alex-squad
+```
+
+Enable it only in Unity projects. It works next to the official Unity plugin for Claude Code (`unity`) and does not repeat what that plugin covers: UI, purchases, ads, multiplayer, packages and the Unity CLI. In a Unity XR project, enable `squad-unity-xr` instead of this pack, not both, because the XR pack has its own copy of the playbook and the rules.
+
+To have the review done by the agent, name it: "use the unity-reviewer agent to review my changes".
 
 ## Contributing
 

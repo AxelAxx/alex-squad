@@ -7,6 +7,11 @@
       "name": "squad-unity-xr",
       "source": "./plugins/squad-unity-xr",
       "description": "Five Unity XR agents (architect, reviewer, performance, interaction, builder) and a senior Unity XR playbook"
+    },
+    {
+      "name": "squad-unity",
+      "source": "./plugins/squad-unity",
+      "description": "General Unity skills (senior playbook, project rules, mobile, Android) and one reviewer agent for finished changes"
     }
   ]
 }
