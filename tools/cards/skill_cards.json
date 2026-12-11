@@ -1,0 +1,45 @@
+{
+  "plugin": "squad-unity",
+  "title": "UNITY SQUAD",
+  "subtitle": "SKILL CARDS",
+  "series": "SERIES 1",
+  "for_label": "SKILLS FOR CLAUDE CODE",
+  "tag": "SKILL",
+  "labels": {"when": "LOADS WHEN", "teaches": "TEACHES", "runs": "RUNS IN", "platform": "PLATFORM", "size": "SIZE"},
+  "runs_in": "MAIN SESSION",
+  "order": ["unity-playbook", "unity-project-rules", "unity-mobile", "unity-android"],
+  "cards": {
+    "unity-playbook": {
+      "emblem": "book",
+      "color": [99, 102, 241],
+      "banner": "Senior architecture playbook",
+      "platform": "Any",
+      "when": "Designing, writing or reviewing C# in a Unity project.",
+      "teaches": "Assembly boundaries, a composition root, plain C# behind thin MonoBehaviours, async and tests."
+    },
+    "unity-project-rules": {
+      "emblem": "shield",
+      "color": [245, 158, 11],
+      "banner": "Safe editing rules",
+      "platform": "Any",
+      "when": "Writing, moving or renaming scripts and assets in a Unity repo.",
+      "teaches": "What not to break: meta files, scenes, prefabs and serialized fields. Plus the frame budget."
+    },
+    "unity-mobile": {
+      "emblem": "phone",
+      "color": [20, 184, 166],
+      "banner": "Phones and tablets",
+      "platform": "Android + iOS",
+      "when": "The project targets Android or iOS.",
+      "teaches": "Safe area, pause and focus, frame rate, memory, heat, touch and testing on a device."
+    },
+    "unity-android": {
+      "emblem": "box",
+      "color": [34, 197, 94],
+      "banner": "Build, sign, run, release",
+      "platform": "Android",
+      "when": "Building for Android, preparing a Google Play release or reading device logs.",
+      "teaches": "APK or AAB, IL2CPP and ARM64, signing, Play rules, Gradle, adb and logcat."
+    }
+  }
+}

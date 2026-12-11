@@ -87,6 +87,8 @@ If you want one fixed check, keep it to a review of the finished change, in your
 
 Four skills, and no subagents, for Unity 6 projects that are not XR: apps and games on mobile and desktop.
 
+![Unity Squad skill cards: one card per skill](assets/cards/skills-hero.png)
+
 | Skill | Scope |
 |---|---|
 | `unity-playbook` | Assembly boundaries, composition root, plain C# behind thin MonoBehaviours, ScriptableObjects, async, hot paths, platform code behind interfaces, testing |
@@ -105,6 +107,14 @@ The pack's own first test then removed that agent. On a small synthetic mobile p
 The planted defects turned out to be easy to find, so this test cannot tell a better reviewer from an ordinary one. `unity-mobile` and `unity-android` have not been tested, and nothing has been tested on a real project. The method is in [docs/TESTING.md](docs/TESTING.md).
 
 Platforms are not separate squads either. Most of a Unity codebase is the same on every platform; what differs is building, signing, running on a device and store rules, and only that part gets a skill per platform. Android is included. Skills for iOS and for desktop releases (signing, notarization, stores) are not written yet; the two general skills already apply on those platforms.
+
+### The skill cards
+
+| | | | |
+|---|---|---|---|
+| ![unity-playbook](assets/cards/skill-unity-playbook.gif) | ![unity-project-rules](assets/cards/skill-unity-project-rules.gif) | ![unity-mobile](assets/cards/skill-unity-mobile.gif) | ![unity-android](assets/cards/skill-unity-android.gif) |
+
+A skill card is a different kind of card from an agent card: cut corners, an emblem instead of the mascot, and when the skill loads instead of which model runs it. The cards are generated from the skill files and `tools/cards/skill_cards.json`: `python tools/cards/make_skill_cards.py`.
 
 ### Install
 
