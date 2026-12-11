@@ -9,7 +9,7 @@ My agent squads for Claude Code, packaged as a plugin marketplace. Each squad sh
 | Pack | Plugin | For | Status |
 |---|---|---|---|
 | **XR Squad · Unity VR Agents** | `squad-unity-xr` | Unity 6 XR on Quest and PICO | New pack added |
-| **Unity Squad** | `squad-unity` | Unity 6 apps and games on mobile and desktop | New, not yet tested on a real project |
+| **Unity Squad** | `squad-unity` | Unity 6 apps and games on mobile and desktop | New: skills only, tested on a small synthetic project |
 
 Both packs are for Unity. Packs for Unreal and other stacks are planned.
 
@@ -85,7 +85,7 @@ If you want one fixed check, keep it to a review of the finished change, in your
 
 ## squad-unity
 
-Four skills and one subagent for Unity 6 projects that are not XR: apps and games on mobile and desktop.
+Four skills, and no subagents, for Unity 6 projects that are not XR: apps and games on mobile and desktop.
 
 | Skill | Scope |
 |---|---|
@@ -94,11 +94,15 @@ Four skills and one subagent for Unity 6 projects that are not XR: apps and game
 | `unity-mobile` | What Android and iOS share: safe area, pause and focus, frame rate, memory, heat, touch, testing on a device |
 | `unity-android` | APK or AAB, IL2CPP and ARM64, signing, Google Play requirements, Gradle and manifest, adb and logcat |
 
-| Agent | Role | Model / effort | Writes code |
-|---|---|---|---|
-| unity-reviewer | One review of a finished change, before it is committed | opus / medium | No |
+This pack is built the other way round from the XR one: the knowledge is in skills that the main session loads when a task needs them, and there are no agents. A post on the claude.dev blog, [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), reports that a single agent using skills often did better than a fixed team of specialists. The first test of the XR pack, one run per agent on a small project, pointed the same way: the architect agent met its checklist at about three times the cost of the main session alone, while the reviewer found one more planted defect than the main session did. So the architect became a playbook, and a reviewer agent was kept at first.
 
-This pack is built the other way round from the XR one: the knowledge is in skills that the main session loads when a task needs them, and there is one agent. A post on the claude.dev blog, [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), reports that a single agent using skills often did better than a fixed team of specialists. The first test of the XR pack, one run per agent on a small project, pointed the same way: the architect agent met its checklist at about three times the cost of the main session alone, while the reviewer found one more planted defect than the main session did. So the architect became a playbook, and the reviewer stayed as one check of a finished change. That is a starting choice, to be confirmed by the tests in [docs/TESTING.md](docs/TESTING.md).
+The pack's own first test then removed that agent. On a small synthetic mobile project, two runs per case, with the pack against without it:
+
+- A `unity-reviewer` agent and the main session alone both found 10 of 10 planted defects in both runs. The agent cost about 1.8 times more and took twice as long, so it was removed.
+- `unity-project-rules` loaded without being named in both runs. With it, neither run edited the prefab by hand while renaming a serialized field; without it, both did. The cost was the same.
+- `unity-playbook` loaded without being named in both runs. All four results compiled with the right dependency direction, and there was no clear difference in quality or cost.
+
+The planted defects turned out to be easy to find, so this test cannot tell a better reviewer from an ordinary one. `unity-mobile` and `unity-android` have not been tested, and nothing has been tested on a real project. The method is in [docs/TESTING.md](docs/TESTING.md).
 
 Platforms are not separate squads either. Most of a Unity codebase is the same on every platform; what differs is building, signing, running on a device and store rules, and only that part gets a skill per platform. Android is included. Skills for iOS and for desktop releases (signing, notarization, stores) are not written yet; the two general skills already apply on those platforms.
 
@@ -109,8 +113,6 @@ Platforms are not separate squads either. Most of a Unity codebase is the same o
 ```
 
 Enable it only in Unity projects. It works next to the official Unity plugin for Claude Code (`unity`) and does not repeat what that plugin covers: UI, purchases, ads, multiplayer, packages and the Unity CLI. In a Unity XR project, enable `squad-unity-xr` instead of this pack, not both, because the XR pack has its own copy of the playbook and the rules.
-
-To have the review done by the agent, name it: "use the unity-reviewer agent to review my changes".
 
 ## Contributing
 

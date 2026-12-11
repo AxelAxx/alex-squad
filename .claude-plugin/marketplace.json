@@ -11,7 +11,7 @@
     {
       "name": "squad-unity",
       "source": "./plugins/squad-unity",
-      "description": "General Unity skills (senior playbook, project rules, mobile, Android) and one reviewer agent for finished changes"
+      "description": "General Unity skills for the main session: senior playbook, project rules, mobile and Android"
     }
   ]
 }

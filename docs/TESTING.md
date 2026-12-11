@@ -32,4 +32,4 @@ Tasks, on a real Unity project that is not XR:
 2. **unity-project-rules**: rename a serialized field and move a script to another folder. Are the references in scenes and prefabs intact?
 3. **unity-mobile**: make a screen respect the safe area and save its state when the app is paused. Does it hold on a device with a notch?
 4. **unity-android**: produce a development APK, install it and report the first error in logcat; then say what a Google Play release of this project still needs.
-5. **unity-reviewer**: review a diff with planted defects, against the main session alone and against Claude Code's built-in `/code-review`. Does it find the real problems without inventing others, and is the difference worth its cost?
+An agent proposed for this pack is tested as in the first section, against the main session alone, on a task hard enough that the two can differ: a diff where every reviewer finds every planted defect shows nothing.

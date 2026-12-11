@@ -1,6 +1,6 @@
 # squad-unity
 
-A Claude Code plugin for general Unity 6 development (apps and games that are not XR), on mobile and desktop. It is built from skills that the main session loads when a task needs them, plus one subagent.
+A Claude Code plugin for general Unity 6 development (apps and games that are not XR), on mobile and desktop. It is built from skills that the main session loads when a task needs them. It has no subagents.
 
 | Skill | Scope |
 |---|---|
@@ -9,11 +9,7 @@ A Claude Code plugin for general Unity 6 development (apps and games that are no
 | `unity-mobile` | What Android and iOS share: safe area, pause and focus, frame rate, memory, heat, touch, testing on a device |
 | `unity-android` | APK or AAB, IL2CPP and ARM64, signing, Google Play requirements, Gradle and manifest, adb and logcat |
 
-| Agent | Role | Model / effort | Writes code |
-|---|---|---|---|
-| unity-reviewer | One review of a finished change, before it is committed | opus / medium | No |
-
-There is no architect, builder or performance agent. The main session designs, builds and measures with the skills above; a separate agent is added only when a test shows it beats the main session alone. Platform knowledge is split only where the platforms really differ: building, signing, running and store rules. Skills for iOS and for desktop releases are not included yet.
+The main session designs, builds, reviews and measures with the skills above. A reviewer agent was tried in the first test and removed: it found the same planted defects as the main session alone, at about 1.8 times the cost. An agent is added only when a test shows it beats the main session alone. Platform knowledge is split only where the platforms really differ: building, signing, running and store rules. Skills for iOS and for desktop releases are not included yet.
 
 ## Install
 

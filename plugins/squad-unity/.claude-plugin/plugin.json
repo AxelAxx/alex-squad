@@ -1,8 +1,8 @@
 {
   "name": "squad-unity",
   "version": "0.1.0",
-  "description": "General Unity pack: a senior playbook, project rules, mobile and Android skills, and one reviewer agent for finished changes. For Unity 6 apps and games on mobile and desktop.",
+  "description": "General Unity pack: four skills for the main session (a senior playbook, project rules, mobile, Android). For Unity 6 apps and games on mobile and desktop.",
   "author": { "name": "Alex Martínez" },
   "license": "MIT",
-  "keywords": ["unity", "mobile", "android", "games", "architecture", "code-review", "skills"]
+  "keywords": ["unity", "mobile", "android", "games", "architecture", "skills"]
 }
