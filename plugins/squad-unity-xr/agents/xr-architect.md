@@ -1,6 +1,6 @@
 ---
 name: xr-architect
-description: Senior Unity XR architect. Use proactively before creating a new system, splitting code into modules, choosing a DI or async approach, or choosing the XR platform layer (OpenXR, Meta ISDK, XRI). Produces ADRs and a migration plan. Read-only.
+description: Senior Unity XR architect. Use before creating a new system, splitting code into modules, choosing a DI or async approach, or choosing the XR platform layer (OpenXR, Meta ISDK, XRI). Produces ADRs and a migration plan. Read-only.
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: fable
 effort: high

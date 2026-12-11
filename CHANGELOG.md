@@ -4,10 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-11
+
 ### Added
 - README: why there is no programmer agent, and when to call the agents (Claude decides; name one when you want its separate context, model or tool limits).
 
 ### Changed
+- `xr-architect` and `xr-reviewer` descriptions no longer say "use proactively": current models delegate on their own, and Anthropic's guidance is to remove "delegate more" nudges. The reviewer is described as a review of a finished change.
+- `unity-xr-terminal` no longer bans the Unity MCP server; it says its commands work without one.
 - The licence holder, the marketplace owner and the plugin author are now "Alex Martínez".
 - The cards show the model version each alias runs today (Fable 5.2, Opus 5.5, Sonnet 5.5).
 

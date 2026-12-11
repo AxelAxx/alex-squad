@@ -5,14 +5,14 @@ description: "Build, test, deploy and debug Unity XR apps for PICO/Quest from th
 
 # Unity XR from the terminal (no MCP)
 
-Use this whenever you need to verify Unity C# changes, build an Android XR APK, or install/run/debug it on a PICO 4 / 4 Ultra or Quest 3 headset. Never rely on the Unity MCP server.
+Use this whenever you need to verify Unity C# changes, build an Android XR APK, or install/run/debug it on a PICO 4 / 4 Ultra or Quest 3 headset. Nothing here needs the Unity MCP server, so it works when none is connected.
 
 ## Golden rule
 Never say a change is done until it compiles with **0 `error CS`** and the relevant tests pass. If the project has `tools/unity.sh` and `tools/device.sh`, use them; otherwise use the raw commands below.
 
 ## 0. Locate Unity
 - Project version: `ProjectSettings/ProjectVersion.txt` (`m_EditorVersion`).
-- Editors: `unity editors -i` (new Unity CLI) or the Hub path:
+- Editors: `unity editors -i` (Unity CLI) or the Hub path:
   - macOS `/Applications/Unity/Hub/Editor/<ver>/Unity.app/Contents/MacOS/Unity`
   - Windows `C:\Program Files\Unity\Hub\Editor\<ver>\Editor\Unity.exe`
   - Linux `~/Unity/Hub/Editor/<ver>/Editor/Unity`

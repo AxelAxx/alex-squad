@@ -1,6 +1,6 @@
 ---
 name: xr-reviewer
-description: Unity XR code reviewer. Use proactively after code changes and before every commit. Checks serialization safety, module boundaries, per-frame performance, async cancellation and XR input handling. Read-only.
+description: Unity XR code reviewer. Use to review a finished change before it is committed. Checks serialization safety, module boundaries, per-frame performance, async cancellation and XR input handling. Read-only.
 tools: Read, Grep, Glob, Bash
 model: opus
 effort: medium
